@@ -4,6 +4,7 @@
 
 - **Version:** 0.19.3
 - **Live:** https://requiem-04.github.io/claudis-quizbude/ (Repo `requiEM-04/claudis-quizbude`, Branch `main`, GitHub Pages)
+- **Supabase wird mitbenutzt (ab Dez. 2026):** Ein zweites Spiel von Colin mit eigenem Repo speichert seine Daten in diesem Projekt, mit eigenen Tabellen, Funktionen und Kanälen unter eigenem Kürzel. Es meldet sich mit den Quizbude-Konten an (gleiche Umwandlung `mailVon`/`pw`, eigener `storageKey`). Deshalb `mailVon`, `pw`, die Namensregeln und `qb_neuer_nutzer` nicht ändern, ohne das andere Spiel mitzudenken. Beide Seiten liegen unter requiem-04.github.io und teilen sich `localStorage`.
 - **Server:** Supabase-Projekt `quizbude` (Ref `jgvjjjiwfjxynbzjaxsg`, Frankfurt), E-Mail-Bestätigung aus, Realtime mit öffentlichen Kanälen.
 - **Inhalt:** Konten (Name + Passwort ab 4 Zeichen), Räume mit 4-Buchstaben-Code (live über Realtime), Flaggenraten (tippen oder 4 zur Auswahl), Flaggen-Sprint (60 s), Bestenliste (Siege, Punkte, Sprint), „Zuletzt gespielt".
 - **Kategorien (0.3.0):** Flaggen, Umrisse (Länder-Silhouetten), Hauptstädte, Größer oder kleiner (Fläche), Allgemeinwissen (120 eigene Fragen in 8 Themen), Emoji-Rätsel (60, Filme/Wörter/Sprichwörter), Gemischt. Kacheln in der Bude öffnen direkt einen Raum mit der Kategorie.
