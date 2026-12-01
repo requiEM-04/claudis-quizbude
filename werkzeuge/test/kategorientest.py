@@ -45,7 +45,7 @@ async def registrieren(pg, name, avatar):
 async def waehle(pg, sel, wert):
     # eigene Klappliste: Knopf öffnen, dann den Eintrag mit dem passenden Index anklicken
     # ein Aufstiegsfenster (Testkonto steigt beim Spielen auf) erst schließen
-    if await pg.evaluate("document.getElementById('aufstieg').open"): await pg.click('#aufstieg-weiter')
+    await pg.evaluate("(() => { const d = document.getElementById('aufstieg'); if (d.open) d.close(); })()")
     i = await pg.eval_on_selector(sel, '(e, w) => [...e.options].findIndex(o => o.value === w)', wert)
     assert i >= 0, (sel, wert)
     await pg.click(f'{sel} + .feld .feld-knopf')

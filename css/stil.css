@@ -1078,6 +1078,18 @@ body::after {
 body[data-hg]::before { opacity: 1; }
 /* großer Schriftzug auf farbigem Hintergrund: dunkel durchscheinend statt grau */
 body[data-hg] .riese { background: linear-gradient(180deg, rgba(0,0,0,.38) 0%, rgba(0,0,0,.24) 92%); -webkit-background-clip: text; background-clip: text; }
+/* Auf Hintergründen: leichte, durchsichtige Unterlage für alles, was direkt auf dem Bild steht */
+body[data-hg] { --unterton: rgba(12,15,22,.38); --unterton-stark: rgba(12,15,22,.52); --unterton-halo: 0 1px 2px rgba(6,9,15,.55), 0 0 16px rgba(6,9,15,.5); }
+body[data-hg] .sl-zeile { background: var(--unterton); text-shadow: 0 1px 2px rgba(6,9,15,.6); }
+body[data-hg] .sl-zeile .sl-symbol { filter: drop-shadow(0 1px 1px rgba(6,9,15,.6)); }
+body[data-hg] .sl-zeile:hover { background: var(--unterton-stark); }
+body[data-hg] .sl-zeile.an { background: linear-gradient(rgba(205,182,140,.12), rgba(205,182,140,.12)), var(--unterton-stark); }
+body[data-hg] .gruppe-titel > span { margin-left: -9px; padding: 3px 11px 3px 9px; border-radius: 999px; background: var(--unterton-stark); }
+body[data-hg] .lernen-anzahl { width: fit-content; margin-left: -10px; padding: 3px 10px; border-radius: 999px; background: var(--unterton-stark); color: var(--text-2); }
+body[data-hg] :is(.lernen-kopf .unterzeile, .kategorien-text) { width: fit-content; max-width: calc(100% + 12px); margin-left: -12px; padding: 6px 12px; border-radius: 12px; background: var(--unterton); }
+body[data-hg] .sv-saison.sprint-saison-spalte { background: var(--unterton-stark); }
+body[data-hg] :is(.lernen-kopf h1, .held h1, .kategorien-kopf h2, .riese span, .sl-kopf, .profil-kopf h1, .profil-unter) { text-shadow: var(--unterton-halo); }
+body[data-hg] .fuss { width: fit-content; max-width: min(920px, calc(100% - 48px)); margin-inline: auto; padding: 6px 14px; border-radius: 12px; background: var(--unterton-stark); color: var(--text-2); }
 body[data-hg="karo"]::before, .hgf-karo {
   /* Spieltisch: grüner Filz unter einer Lampe, feine Karo-Prägung, dunkler Rand */
   background: radial-gradient(ellipse 75% 60% at 50% 30%, rgba(255,240,200,.10), transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%23E6F2EA' fill-opacity='.045'%3E%3Cpath d='M45 20 62 45 45 70 28 45Z'/%3E%3Cpath d='M135 110 152 135 135 160 118 135Z'/%3E%3C/g%3E%3C/svg%3E"), radial-gradient(ellipse 100% 85% at 50% 35%, #1F6B4A 0%, #155038 45%, #0B2A1D 100%);
@@ -2218,7 +2230,8 @@ body:has(.abz-geist) { cursor: grabbing; }
 .gruppe-wissen { --akzent: #9DB8D9; }
 .gruppe-alles { --akzent: #D99A9A; }
 .kachel-gruppe .gruppe-titel, .sl-gruppe .gruppe-titel { color: var(--akzent, var(--text-2)); }
-.kachel-gruppe .gruppe-titel::before, .sl-gruppe .gruppe-titel::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 3px; background: var(--akzent, var(--text-3)); }
+.gruppe-titel > span { display: inline-flex; align-items: center; gap: 10px; }
+.kachel-gruppe .gruppe-titel > span::before, .sl-gruppe .gruppe-titel > span::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 3px; background: var(--akzent, var(--text-3)); }
 .kachel-gruppe .kachel { border-top: 3px solid color-mix(in srgb, var(--akzent, var(--linie)) 70%, transparent); }
 .kachel-gruppe .kachel:hover { border-color: color-mix(in srgb, var(--akzent, var(--sand)) 55%, transparent); border-top-color: var(--akzent, var(--sand)); }
 .gruppe-kacheln { display: grid; grid-template-columns: repeat(auto-fill, var(--kw)); gap: var(--abstand); }

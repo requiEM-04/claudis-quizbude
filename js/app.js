@@ -1,30 +1,30 @@
-import { VERSION } from './config.js?v=0.19.3';
+import { VERSION } from './config.js?v=0.19.4';
 import {
   online, nameFehler, registrieren, anmelden, abmelden, sitzungHolen, profilLaden, profilSpeichern,
   bestenliste, spieleSeit, alleProfile, sprintEintragen, sprintBestenliste, rangVon, spielerAnzahl, spieleVon, sb,
   adminAnmelden, istAdminName, konfigLaden, adminEinrichten, einrichtungOffen, abzeichenVon, saisonAbschliessen, winterquestStand,
   freundeListe, freundAnfragen, freundAntworten, freundEntfernen,
-} from './server.js?v=0.19.3';
-import { lobbyStart, lobbyAbo, lobbyStopp } from './lobby.js?v=0.19.3';
-import { Raum, codeNeu, STANDARD, TIPPFEHLER_ABZUG } from './raum.js?v=0.19.3';
-import { LAND, pruefe, flaggeUrl } from './abgleich.js?v=0.19.3';
+} from './server.js?v=0.19.4';
+import { lobbyStart, lobbyAbo, lobbyStopp } from './lobby.js?v=0.19.4';
+import { Raum, codeNeu, STANDARD, TIPPFEHLER_ABZUG } from './raum.js?v=0.19.4';
+import { LAND, pruefe, flaggeUrl } from './abgleich.js?v=0.19.4';
 import {
   KATEGORIEN, KATEGORIE_REIHE, KATEGORIE_GRUPPEN, SPRINT_REIHE, mehrWert, bombeLaden, bombeBenutzt, bombeGrund, bombeZuletzt, bombeSvg, kategorieVon, optionSchluessel, richtigeWahl, umrisseDa, umrisseLaden,
   sprintFrage, pruefeFrage, fragenVorladen, kanon, ARTEN as GEMISCHT_ARTEN, gemischtArten, alleArten, varianteVon, zahlLesen, schaetzWertung, zahlText,
-} from './kategorien.js?v=0.19.3';
-import { LAENDER } from './laender.js?v=0.19.3';
-import { auswahlfeld } from './auswahlfeld.js?v=0.19.3';
-import { KATEGORIE_SYMBOL } from './symbole.js?v=0.19.3';
-import { konfetti } from './konfetti.js?v=0.19.3';
-import { karteBauen, karteLaden, auswerten } from './weltkarte.js?v=0.19.3';
-import { STUFEN, ERFOLGE, erfolgStand, emblem, wertungName, saisonName, saisonKurz, vitrineLesen, SKINS, skinVon, skinVonId, skinStand, skinBedingung } from './abzeichen.js?v=0.19.3';
+} from './kategorien.js?v=0.19.4';
+import { LAENDER } from './laender.js?v=0.19.4';
+import { auswahlfeld } from './auswahlfeld.js?v=0.19.4';
+import { KATEGORIE_SYMBOL } from './symbole.js?v=0.19.4';
+import { konfetti } from './konfetti.js?v=0.19.4';
+import { karteBauen, karteLaden, auswerten } from './weltkarte.js?v=0.19.4';
+import { STUFEN, ERFOLGE, erfolgStand, emblem, wertungName, saisonName, saisonKurz, vitrineLesen, SKINS, skinVon, skinVonId, skinStand, skinBedingung } from './abzeichen.js?v=0.19.4';
 import {
   RAENGE, BILDER, ARTEN, JOKER, SONDER, sonderVon, sonderFrei, WINTERQUEST, questGeschafft, ruhmInfo, stufeVon, stufeInfo, wappen, effektHtml, rahmenDeko, stilVon, istFrei, freiAb, neuFrei,
-  belohnungName, rangVonId, symbol, symbolSvg, SCHWELLEN, flockeSvg, bildVon, BILD_ARTEN } from './ruhm.js?v=0.19.3';
-import { freundeStart, freundeStopp, freundeOrt, istOnline, onlineAbo, einladungAbo, anfrageAbo, einladen, anfrageMelden } from './freunde.js?v=0.19.3';
-import { FIGUREN, FREIE_FIGUREN, KREISE, RINGE, GESTEN, figurSvg, figurAusEmoji, figurVonId, bildFrei, bildFreiAb, bildEintrag, suchtVon } from './figuren.js?v=0.19.3';
-import { KOPF_TEILE, kopfLesen, kopfSchreiben, kopfBild, kopfWerte, zufallsStart, HELL } from './koepfe.js?v=0.19.3';
-import { EMOTES, emoteVonId, emoteFrei, emoteHinweis, emoteImg, chatHtml, emoteErgaenzen, emotesAbStufe } from './emotes.js?v=0.19.3';
+  belohnungName, rangVonId, symbol, symbolSvg, SCHWELLEN, flockeSvg, bildVon, BILD_ARTEN } from './ruhm.js?v=0.19.4';
+import { freundeStart, freundeStopp, freundeOrt, istOnline, onlineAbo, einladungAbo, anfrageAbo, einladen, anfrageMelden } from './freunde.js?v=0.19.4';
+import { FIGUREN, FREIE_FIGUREN, KREISE, RINGE, GESTEN, figurSvg, figurAusEmoji, figurVonId, bildFrei, bildFreiAb, bildEintrag, suchtVon } from './figuren.js?v=0.19.4';
+import { KOPF_TEILE, kopfLesen, kopfSchreiben, kopfBild, kopfWerte, zufallsStart, HELL } from './koepfe.js?v=0.19.4';
+import { EMOTES, emoteVonId, emoteFrei, emoteHinweis, emoteImg, chatHtml, emoteErgaenzen, emotesAbStufe } from './emotes.js?v=0.19.4';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1020,7 +1020,7 @@ function kachelHtml(k) {
 // Kacheln in Gruppen (Geografie, Wörter, …); kleine Gruppen stehen nebeneinander
 function kachelnHtml() {
   return KATEGORIE_GRUPPEN.map(g => `<section class="kachel-gruppe gruppe-${g.id}" style="--n:${g.arten.length}" aria-label="${esc(g.titel)}">
-      <h3 class="gruppe-titel">${esc(g.titel)}</h3>
+      <h3 class="gruppe-titel"><span>${esc(g.titel)}</span></h3>
       <div class="gruppe-kacheln">${g.arten.map(k => kachelHtml(k)).join('')}</div>
     </section>`).join('');
 }
@@ -1070,7 +1070,7 @@ function sprintZeileInnen(k) {
 function sprintListeZeichnen() {
   $('sprint-wahl').insertBefore($('sprint-vorschau'), $('sprint-saison-spalte')); // auf dem Handy steckt die Vorschau in der Liste
   $('sprint-liste').innerHTML = '<div class="sl-kopf" aria-hidden="true"><span></span><span>Rekord</span></div>' + SPRINT_LISTE.map(g => `<div class="sl-gruppe gruppe-${g.id}" role="group" aria-label="${esc(g.titel)}">
-      <h3 class="gruppe-titel">${esc(g.titel)}</h3>
+      <h3 class="gruppe-titel"><span>${esc(g.titel)}</span></h3>
       ${g.arten.map(k => `<button type="button" class="sl-zeile${k === sprintWahl ? ' an' : ''}" data-k="${k}" aria-pressed="${k === sprintWahl}">${sprintZeileInnen(k)}</button>`).join('')}
     </div>`).join('');
 }

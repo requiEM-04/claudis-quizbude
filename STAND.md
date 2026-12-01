@@ -2,7 +2,7 @@
 
 ## Aktuell (25.11.2026)
 
-- **Version:** 0.19.3
+- **Version:** 0.19.4
 - **Live:** https://requiem-04.github.io/claudis-quizbude/ (Repo `requiEM-04/claudis-quizbude`, Branch `main`, GitHub Pages)
 - **Supabase wird mitbenutzt (ab Dez. 2026):** Ein zweites Spiel von Colin mit eigenem Repo speichert seine Daten in diesem Projekt, mit eigenen Tabellen, Funktionen und Kanälen unter eigenem Kürzel. Es meldet sich mit den Quizbude-Konten an (gleiche Umwandlung `mailVon`/`pw`, eigener `storageKey`). Deshalb `mailVon`, `pw`, die Namensregeln und `qb_neuer_nutzer` nicht ändern, ohne das andere Spiel mitzudenken. Beide Seiten liegen unter requiem-04.github.io und teilen sich `localStorage`.
 - **Server:** Supabase-Projekt `quizbude` (Ref `jgvjjjiwfjxynbzjaxsg`, Frankfurt), E-Mail-Bestätigung aus, Realtime mit öffentlichen Kanälen.
@@ -187,6 +187,7 @@
   - Colin: **kein Shop**. Mehr Kosmetik zum Freispielen ist gewünscht, Chat-Sticker als gute Idee genannt (umgesetzt als Emotes in 0.18.0).
 
 - **Neu in 0.19.3:** Saisonplatz aus der Liste links wieder raus (Colin), dort steht nur noch der Rekord.
+- **Neu in 0.19.4:** Auf Hintergründen (`body[data-hg]`) bekommt alles, was direkt auf dem Bild steht, eine leichte durchsichtige Unterlage (Colin): Zeilen der Sprint-Liste, Gruppentitel als Pille (Text jetzt in `<span>`, der Farbpunkt hängt am Span), Unterzeilen in Seitenköpfen und der Kategorien-Text als Kästchen, „197 Länder“, Saison-Spalte und Fußzeile. Überschriften, Begrüßung und Profilkopf bekommen einen weichen dunklen Schatten. Werte in `--unterton`, `--unterton-stark`, `--unterton-halo`. Ohne Hintergrund bleibt alles wie vorher. Test-Backend: Testkonten haben den Dezember-Hinweis „Winterzauber“ schon gesehen.
 - **Neu in 0.19.2:** Sprint-Auswahl aufgeräumt: Liste mit einer Zeile je Kategorie und Spalte „Rekord“ statt Marken und Beschriftung in jeder Zeile. Ab 1440 px drei Spalten (Liste, Vorschau, Beste der Saison mit Top 10), Seite dafür bis 1600 px breit; darunter bleibt die Saison in der Vorschau.
 - **Neu in 0.19.1:** Profilbild-Editor: Klick auf den Wert bei Frisur, Brille, Bart oder Oberteil klappt eine Liste mit allen Möglichkeiten am eigenen Kopf auf (feste 50-px-Kacheln, Scrollstand bleibt beim Wählen, nur eine Liste offen).
 - **Neu in 0.19.0:**

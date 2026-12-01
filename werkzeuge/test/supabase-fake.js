@@ -67,6 +67,8 @@
         const m = options.data;
         const jetzt = new Date().toISOString();
         L.set('fake.profile', [...L.get('fake.profile', []), { id, name: m.name, avatar: m.avatar, farbe: m.farbe, spiele: 0, siege: 0, punkte: 0, richtig: 0, sprints: 0, sprint_rekord: 0, rekorde: {}, erstellt: jetzt, zuletzt: jetzt }]);
+        // Den einmaligen Dezember-Hinweis (Winterzauber) gelten Testkonten als schon gesehen, sonst verdeckt er die Knöpfe
+        try { localStorage.setItem('quizbude.winter.' + id, '1'); } catch { /* egal */ }
         const session = { user: { id } };
         L.set(sk, session);
         return { data: { session, user: session.user }, error: null };
