@@ -1,3 +1,5 @@
+import { basisKat, istHandyKat } from './geraet.js?v=0.20.0';
+
 // Abzeichen: Erfolge in fünf Stufen von Bronze bis Diamant. Je höher, desto mehr Schmuck und Bewegung am Emblem.
 // Bis zu drei Abzeichen (auch Saison-Medaillen) liegen auf der Spielerkarte statt Spiele, Siege, Sprint.
 
@@ -9,7 +11,8 @@ export const STUFEN = [
   { id: 'diamant', name: 'Diamant', farbe: '#B4A4FF', hell: '#FFFFFF', tief: '#4A3EA6' },
 ];
 
-const rekord = k => p => k === 'flaggen' ? Math.max(p.sprint_rekord || 0, p.rekorde?.flaggen || 0) : (p.rekorde?.[k] || 0);
+// Sprint-Rekord für Abzeichen: der bessere von PC und Handy (muss zu qb_abzeichen_anzahl passen)
+const rekord = k => p => Math.max(k === 'flaggen' ? p.sprint_rekord || 0 : 0, p.rekorde?.[k] || 0, p.rekorde?.[k + '-h'] || 0);
 
 // Strichsymbole (24er-Raster), werden im Emblem in der Stufenfarbe gezeichnet
 const SYM = {
@@ -129,7 +132,7 @@ const KAT_NAME = { flaggen: 'Flaggen', karte: 'Weltkarte', umrisse: 'Umrisse', h
 export function wertungName(w) {
   if (w === 'punkte') return 'Punkte';
   if (w === 'siege') return 'Siege';
-  if (w.startsWith('sprint:')) return `Sprint ${KAT_NAME[w.slice(7)] || w.slice(7)}`;
+  if (w.startsWith('sprint:')) { const k = w.slice(7), b = basisKat(k); return `Sprint ${KAT_NAME[b] || b}${istHandyKat(k) ? ' (Handy)' : ''}`; }
   return w;
 }
 const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];

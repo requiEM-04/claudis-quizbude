@@ -72,6 +72,7 @@ create index if not exists sprint_laeufe_kat_am on public.sprint_laeufe (kategor
 alter table public.sprint_laeufe enable row level security;
 revoke all on public.sprint_laeufe from anon, authenticated;
 
+-- Aktuelle Fassung (Handy-Kategorien mit „-h“): werkzeuge/migrationen/015_handy_sprint.sql
 create or replace function public.sprint_eintragen(p_wert int, p_kategorie text default 'flaggen') returns int
 language plpgsql security definer set search_path = public as $$
 declare
@@ -137,6 +138,7 @@ alter table public.profile add column if not exists stil jsonb not null default 
 
 -- Mitspielen 10, richtige Antwort 3, Sieg 20, Sprint 4, Sprint-Treffer 1, dazu die Summe der Sprint-Rekorde
 alter table public.profile add column if not exists sprint_treffer int not null default 0;
+-- Aktuelle Fassung (mit ruhm_extra, Handy-Rekorde je Kategorie nur einmal): werkzeuge/migrationen/015_handy_sprint.sql
 create or replace function public.qb_ruhm_aus(p public.profile) returns int
 language sql immutable as $$
   select (p.spiele * 10 + p.richtig * 3 + p.siege * 20 + p.sprints * 4 + p.sprint_treffer

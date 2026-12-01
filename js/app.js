@@ -1,30 +1,31 @@
-import { VERSION } from './config.js?v=0.19.4';
+import { VERSION } from './config.js?v=0.20.0';
 import {
   online, nameFehler, registrieren, anmelden, abmelden, sitzungHolen, profilLaden, profilSpeichern,
   bestenliste, spieleSeit, alleProfile, sprintEintragen, sprintBestenliste, rangVon, spielerAnzahl, spieleVon, sb,
   adminAnmelden, istAdminName, konfigLaden, adminEinrichten, einrichtungOffen, abzeichenVon, saisonAbschliessen, winterquestStand,
   freundeListe, freundAnfragen, freundAntworten, freundEntfernen,
-} from './server.js?v=0.19.4';
-import { lobbyStart, lobbyAbo, lobbyStopp } from './lobby.js?v=0.19.4';
-import { Raum, codeNeu, STANDARD, TIPPFEHLER_ABZUG } from './raum.js?v=0.19.4';
-import { LAND, pruefe, flaggeUrl } from './abgleich.js?v=0.19.4';
+} from './server.js?v=0.20.0';
+import { lobbyStart, lobbyAbo, lobbyStopp } from './lobby.js?v=0.20.0';
+import { Raum, codeNeu, STANDARD, TIPPFEHLER_ABZUG } from './raum.js?v=0.20.0';
+import { LAND, pruefe, flaggeUrl } from './abgleich.js?v=0.20.0';
 import {
   KATEGORIEN, KATEGORIE_REIHE, KATEGORIE_GRUPPEN, SPRINT_REIHE, mehrWert, bombeLaden, bombeBenutzt, bombeGrund, bombeZuletzt, bombeSvg, kategorieVon, optionSchluessel, richtigeWahl, umrisseDa, umrisseLaden,
   sprintFrage, pruefeFrage, fragenVorladen, kanon, ARTEN as GEMISCHT_ARTEN, gemischtArten, alleArten, varianteVon, zahlLesen, schaetzWertung, zahlText,
-} from './kategorien.js?v=0.19.4';
-import { LAENDER } from './laender.js?v=0.19.4';
-import { auswahlfeld } from './auswahlfeld.js?v=0.19.4';
-import { KATEGORIE_SYMBOL } from './symbole.js?v=0.19.4';
-import { konfetti } from './konfetti.js?v=0.19.4';
-import { karteBauen, karteLaden, auswerten } from './weltkarte.js?v=0.19.4';
-import { STUFEN, ERFOLGE, erfolgStand, emblem, wertungName, saisonName, saisonKurz, vitrineLesen, SKINS, skinVon, skinVonId, skinStand, skinBedingung } from './abzeichen.js?v=0.19.4';
+} from './kategorien.js?v=0.20.0';
+import { LAENDER } from './laender.js?v=0.20.0';
+import { auswahlfeld } from './auswahlfeld.js?v=0.20.0';
+import { HANDY, geraetKat, basisKat, istHandyKat, handyAuswahl } from './geraet.js?v=0.20.0';
+import { KATEGORIE_SYMBOL } from './symbole.js?v=0.20.0';
+import { konfetti } from './konfetti.js?v=0.20.0';
+import { karteBauen, karteLaden, auswerten } from './weltkarte.js?v=0.20.0';
+import { STUFEN, ERFOLGE, erfolgStand, emblem, wertungName, saisonName, saisonKurz, vitrineLesen, SKINS, skinVon, skinVonId, skinStand, skinBedingung } from './abzeichen.js?v=0.20.0';
 import {
   RAENGE, BILDER, ARTEN, JOKER, SONDER, sonderVon, sonderFrei, WINTERQUEST, questGeschafft, ruhmInfo, stufeVon, stufeInfo, wappen, effektHtml, rahmenDeko, stilVon, istFrei, freiAb, neuFrei,
-  belohnungName, rangVonId, symbol, symbolSvg, SCHWELLEN, flockeSvg, bildVon, BILD_ARTEN } from './ruhm.js?v=0.19.4';
-import { freundeStart, freundeStopp, freundeOrt, istOnline, onlineAbo, einladungAbo, anfrageAbo, einladen, anfrageMelden } from './freunde.js?v=0.19.4';
-import { FIGUREN, FREIE_FIGUREN, KREISE, RINGE, GESTEN, figurSvg, figurAusEmoji, figurVonId, bildFrei, bildFreiAb, bildEintrag, suchtVon } from './figuren.js?v=0.19.4';
-import { KOPF_TEILE, kopfLesen, kopfSchreiben, kopfBild, kopfWerte, zufallsStart, HELL } from './koepfe.js?v=0.19.4';
-import { EMOTES, emoteVonId, emoteFrei, emoteHinweis, emoteImg, chatHtml, emoteErgaenzen, emotesAbStufe } from './emotes.js?v=0.19.4';
+  belohnungName, rangVonId, symbol, symbolSvg, SCHWELLEN, flockeSvg, bildVon, BILD_ARTEN } from './ruhm.js?v=0.20.0';
+import { freundeStart, freundeStopp, freundeOrt, istOnline, onlineAbo, einladungAbo, anfrageAbo, einladen, anfrageMelden } from './freunde.js?v=0.20.0';
+import { FIGUREN, FREIE_FIGUREN, KREISE, RINGE, GESTEN, figurSvg, figurAusEmoji, figurVonId, bildFrei, bildFreiAb, bildEintrag, suchtVon } from './figuren.js?v=0.20.0';
+import { KOPF_TEILE, kopfLesen, kopfSchreiben, kopfBild, kopfWerte, zufallsStart, HELL } from './koepfe.js?v=0.20.0';
+import { EMOTES, emoteVonId, emoteFrei, emoteHinweis, emoteImg, chatHtml, emoteErgaenzen, emotesAbStufe } from './emotes.js?v=0.20.0';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -798,6 +799,11 @@ function saisonKopf(von, bis, laeuft) {
 }
 
 let bestenUhr = null;
+// Sprint-Bestenliste: Handy und PC getrennt, zuerst das eigene Gerät
+let bestenGeraet = HANDY ? 'handy' : 'pc';
+function bestenGeraetZeigen() {
+  document.querySelectorAll('#besten-geraet [data-geraet]').forEach(b => { const an = b.dataset.geraet === bestenGeraet; b.classList.toggle('aktiv', an); b.setAttribute('aria-checked', an); });
+}
 async function bestenLaden() {
   const ol = $('besten-liste'), ichBox = $('besten-ich'), fuss = $('besten-fuss');
   const spalte = besteSpalte, zeit = $('besten-zeit').value || saisonOptionen()[0].wert;
@@ -807,15 +813,15 @@ async function bestenLaden() {
   try {
     let liste, unter = () => '', fussText = '';
     if (zeit === 'allzeit') {
-      if (spalte === 'sprint') liste = await sprintBestenliste($('besten-kategorie').value, null);
+      if (spalte === 'sprint') liste = await sprintBestenliste(geraetKat($('besten-kategorie').value, bestenGeraet === 'handy'), null);
       else { liste = (await bestenliste(spalte)).map(p => ({ ...p, wert: p[spalte] })); unter = p => `${p.spiele} ${p.spiele === 1 ? 'Spiel' : 'Spiele'}`; }
-      fussText = spalte === 'sprint' ? 'Beste 60-Sekunden-Sprints aller Zeiten.' : 'Alles seit dem Start der Quizbude.';
+      fussText = spalte === 'sprint' ? `Beste 60-Sekunden-Sprints aller Zeiten ${bestenGeraet === 'handy' ? 'am Handy' : 'am PC'}.` : 'Alles seit dem Start der Quizbude.';
     } else {
       const [von, bis] = saisonGrenzen(zeit);
       const laeuft = bis > new Date();
       if (spalte === 'sprint') {
-        liste = await sprintBestenliste($('besten-kategorie').value, von.toISOString());
-        fussText = 'Bester Sprint dieser Saison.';
+        liste = await sprintBestenliste(geraetKat($('besten-kategorie').value, bestenGeraet === 'handy'), von.toISOString());
+        fussText = `Bester Sprint dieser Saison ${bestenGeraet === 'handy' ? 'am Handy' : 'am PC'}.`;
       } else {
         const w = await saisonWertung(von, bis);
         liste = w.liste.map(p => ({ ...p, wert: p[spalte] })).filter(p => p.wert > 0).sort((a, b) => b.wert - a.wert || b.punkte - a.punkte);
@@ -865,7 +871,7 @@ async function bestenLaden() {
       const i = liste.findIndex(p => p.id === ich.id);
       if (i >= 0) { platz = i + 1; wert = liste[i].wert; }
       else if (zeit === 'allzeit' && spalte !== 'sprint') { wert = ich[spalte] || 0; platz = await rangVon(spalte, wert); }
-      else if (zeit === 'allzeit') wert = sprintRekord($('besten-kategorie').value);
+      else if (zeit === 'allzeit') wert = sprintRekord($('besten-kategorie').value, bestenGeraet === 'handy');
       const [zahl, einheit] = SPALTE[spalte](wert);
       ichBox.innerHTML = `<span class="rang">${platz ?? '–'}</span>${avatarHtml(ich)}<span class="bf-name${nameKlasse(ich)}">Du</span><span class="bf-wert">${wert ? zahl : '<small>noch nichts</small>'}</span>`;
       ichBox.hidden = false;
@@ -916,10 +922,10 @@ async function spielerFenster(id, platz) {
     const z = n => Number(n || 0).toLocaleString('de-DE');
     const spalteName = { punkte: 'Punkte', siege: 'Siege', sprint: 'Sprint' }[besteSpalte] || 'Punkte';
     const zeilen = SPRINT_REIHE.map(k => {
-      const e = proKat.get(k), r = rekorde[k] || 0;
-      if (!e && !r) return `<tr class="leer"><th>${esc(KATEGORIEN[k].name)}</th><td>–</td><td>–</td><td>–</td><td>–</td></tr>`;
+      const e = proKat.get(k), r = rekorde[k] || 0, rh = rekorde[geraetKat(k, true)] || 0;
+      if (!e && !r && !rh) return `<tr class="leer"><th>${esc(KATEGORIEN[k].name)}</th><td>–</td><td>–</td><td>–</td><td>–</td></tr>`;
       return `<tr><th>${esc(KATEGORIEN[k].name)}</th><td>${e ? e.n : '–'}</td><td class="${e?.siege ? 'gold' : ''}">${e ? e.siege : '–'}</td>
-        <td>${e ? `${prozent(e.siege, e.n)} %` : '–'}</td><td class="sf-sprint">${r ? `<b>${r}</b>` : '–'}</td></tr>`;
+        <td>${e ? `${prozent(e.siege, e.n)} %` : '–'}</td><td class="sf-sprint">${r ? `<b>${r}</b>` : rh ? '' : '–'}${rh ? `<small class="sf-handy" title="Rekord am Handy">${r ? ' · ' : ''}Handy ${rh}</small>` : ''}</td></tr>`;
     }).join('');
     innen.innerHTML = `
       <header class="sf-kopf">
@@ -993,6 +999,12 @@ function budeAufbauen() {
   zeitFeld = auswahlfeld($('besten-zeit'));
   $('besten-zeit').onchange = () => bestenLaden();
   $('besten-kategorie').onchange = () => bestenLaden();
+  bestenGeraetZeigen();
+  $('besten-geraet').onclick = e => {
+    const b = e.target.closest('[data-geraet]');
+    if (!b || b.dataset.geraet === bestenGeraet) return;
+    bestenGeraet = b.dataset.geraet; bestenGeraetZeigen(); bestenLaden();
+  };
   document.querySelectorAll('#besten-reiter .umschalter-knopf').forEach(b => {
     b.onclick = () => {
       besteSpalte = b.dataset.spalte;
@@ -1002,11 +1014,13 @@ function budeAufbauen() {
   });
 }
 
-function sprintRekord(k) {
+// Rekord in einer Kategorie, standardmäßig für das Gerät, an dem man gerade sitzt (Handy und PC getrennt)
+function sprintRekord(k, handy = HANDY) {
+  const g = geraetKat(k, handy);
   if (!ich) {
-    try { return Number(localStorage.getItem('quizbude.sprint.gast.' + k) || 0); } catch { return 0; }
+    try { return Number(localStorage.getItem('quizbude.sprint.gast.' + g) || 0); } catch { return 0; }
   }
-  return ich.rekorde?.[k] ?? (k === 'flaggen' ? ich.sprint_rekord || 0 : 0);
+  return ich.rekorde?.[g] ?? (g === 'flaggen' ? ich.sprint_rekord || 0 : 0);
 }
 
 function kachelHtml(k) {
@@ -1086,13 +1100,13 @@ function sprintZeilenAuffrischen() {
 function sprintWerteHtml(kk) {
   const rekord = sprintRekord(kk), l = sprintSaisonListen?.[kk], platz = sprintPlatz(kk);
   const wert = (b, text, leer) => `<div class="${leer ? 'ohne' : ''}"><b>${b}</b><span>${text}</span></div>`;
-  return wert(rekord || '–', rekord ? 'dein Rekord' : 'noch kein Rekord', !rekord)
+  return wert(rekord || '–', rekord ? (HANDY ? 'dein Rekord am Handy' : 'dein Rekord') : 'noch kein Rekord', !rekord)
     + wert(!l ? '…' : platz ? `${platz}.` : '–', 'dein Platz diese Saison', !platz)
     + wert(!l ? '…' : l.length ? l[0].wert : '–', 'Bestwert der Saison', !l?.length);
 }
 function sprintSaisonHtml(kk, anzahl = 5) {
   const l = sprintSaisonListen?.[kk];
-  const kopf = `<div class="sv-saison-kopf"><h3>Beste der Saison</h3><small>${esc(sprintSaisonText())}</small></div>`;
+  const kopf = `<div class="sv-saison-kopf"><h3>Beste der Saison${HANDY ? ' am Handy' : ''}</h3><small>${esc(sprintSaisonText())}</small></div>`;
   if (!l) return kopf + '<div class="sv-laedt" aria-hidden="true"></div>';
   if (!l.length) return kopf + '<p class="sv-leer">Diese Saison ist hier noch niemand gelaufen. Platz 1 ist frei.</p>';
   const i = ich ? l.findIndex(p => p.id === ich.id) : -1;
@@ -1120,6 +1134,7 @@ function sprintVorschauZeichnen() {
     opt.push(zeile('Dabei', `<div class="arten-chips">${GEMISCHT_ARTEN.map(a => `<button type="button" class="art-chip${an.includes(a) ? ' an' : ''}" data-sart="${a}" aria-pressed="${an.includes(a)}"><span aria-hidden="true">${KATEGORIE_SYMBOL[a] || ''}</span>${esc(KAT_KURZ[a])}</button>`).join('')}</div>`));
   }
   const uebung = sprintIstUebung(kk);
+  const regel = handyAuswahl(KATEGORIEN[kk]) ? 'Am Handy tippst du eine von vier Antworten an. Falsch kostet 5 Sekunden.' : SPRINT_REGEL[k];
   $('sprint-vorschau').innerHTML = `
     <div class="sv-kopf">
       <div class="sv-bild kachel-bild" aria-hidden="true">${kachelBild(k)}</div>
@@ -1127,7 +1142,7 @@ function sprintVorschauZeichnen() {
       <p>${esc(KATEGORIEN[kk].text)}</p>
     </div>
     <div class="sv-werte" id="sv-werte">${sprintWerteHtml(kk)}</div>
-    ${SPRINT_REGEL[k] ? `<p class="sv-regel">${esc(SPRINT_REGEL[k])}</p>` : ''}
+    ${regel ? `<p class="sv-regel">${esc(regel)}</p>` : ''}
     ${opt.length ? `<div class="sv-opt">${opt.join('')}</div>` : ''}
     ${uebung ? '<p class="sv-uebung"><span>So ist es eine Übung, der Rekord zählt nur mit den Standard-Einstellungen.</span><button type="button" class="textknopf" data-standard>Standard einstellen</button></p>' : ''}
     <button type="button" class="knopf haupt gross sv-start" data-start>${uebung ? 'Übung starten' : 'Sprint starten'}</button>
@@ -1167,7 +1182,7 @@ async function sprintSaisonLaden() {
   const abruf = ++sprintSaisonAbruf;
   const start = new Date(); start.setDate(1); start.setHours(0, 0, 0, 0);
   let listen;
-  try { listen = await Promise.all(SPRINT_REIHE.map(k => sprintBestenliste(k, start.toISOString()).catch(() => []))); } catch { return; }
+  try { listen = await Promise.all(SPRINT_REIHE.map(k => sprintBestenliste(geraetKat(k), start.toISOString()).catch(() => []))); } catch { return; }
   if (abruf !== sprintSaisonAbruf) return;
   sprintSaisonListen = Object.fromEntries(SPRINT_REIHE.map((k, i) => [k, listen[i] || []]));
   if ($('s-sprintwahl').hidden) return;
@@ -1226,10 +1241,12 @@ function kachelBild(k) {
   }
 }
 
+// Tipp-Kategorien: am PC tippen, am Handy standardmäßig 4 Antworten (der Gastgeber kann es umstellen)
+const standardModus = kat => kat.tippen && !handyAuswahl(kat) ? 'tippen' : 'auswahl';
 function raumAufmachen(kategorie) {
   const code = codeNeu();
   const kat = KATEGORIEN[kategorie];
-  neuErstellt = { code, einst: { ...STANDARD, kategorie, auswahl: kat.standard, zeit: kat.zeit, modus: kat.tippen ? 'tippen' : 'auswahl' } };
+  neuErstellt = { code, einst: { ...STANDARD, kategorie, auswahl: kat.standard, zeit: kat.zeit, modus: standardModus(kat) } };
   navigieren('#/raum/' + code);
 }
 
@@ -2047,9 +2064,9 @@ async function profilZeigen(id) {
       ['Siege', rang(rSiege, 'noch kein Sieg')], ['Punkte', rang(rPunkte, 'noch keine Punkte')],
     ].map(([n, w]) => `<li><span>${n}</span><span>${w}</span></li>`).join('');
     const rekorde = { ...(p.sprint_rekord ? { flaggen: p.sprint_rekord } : {}), ...(p.rekorde || {}) };
-    const mitRekord = SPRINT_REIHE.filter(k => rekorde[k] > 0);
+    const mitRekord = SPRINT_REIHE.flatMap(k => [[k, false], [k, true]]).filter(([k, h]) => rekorde[geraetKat(k, h)] > 0);
     $('profil-rekorde').innerHTML = mitRekord.length
-      ? mitRekord.map(k => `<li><span>${esc(KATEGORIEN[k].name)}</span><span><b>${rekorde[k]}</b> <span class="neben">richtig in 60 s</span></span></li>`).join('')
+      ? mitRekord.map(([k, h]) => `<li><span>${esc(KATEGORIEN[k].name)}${h ? ' <span class="neben">am Handy</span>' : ''}</span><span><b>${rekorde[geraetKat(k, h)]}</b> <span class="neben">richtig in 60 s</span></span></li>`).join('')
       : '<li class="leer">Noch kein Sprint gespielt.</li>';
 
     // Spiele dieses Profils auswerten
@@ -2102,7 +2119,7 @@ function raumAufbauen() {
       if (!raum) return;
       if (s.dataset.e === 'kategorie') {
         const kat = KATEGORIEN[s.value];
-        raum.einstellen({ kategorie: s.value, auswahl: kat.standard, zeit: kat.zeit, modus: kat.tippen ? 'tippen' : 'auswahl', variante: kat.varianten?.standard ?? null });
+        raum.einstellen({ kategorie: s.value, auswahl: kat.standard, zeit: kat.zeit, modus: standardModus(kat), variante: kat.varianten?.standard ?? null });
         return;
       }
       if (s.dataset.e === 'richtung') { raum.einstellen({ kategorie: s.value === 'stadt' ? 'stadtland' : 'hauptstaedte' }); return; }
@@ -2467,7 +2484,7 @@ function zustandMerken() {
     sessionStorage.setItem(ZURUECK, JSON.stringify({
       scroll: Math.round(scrollY), hash: location.hash || '#/',
       lernen: { art: lernenArt, region: lernenRegion, suche: $('lernen-suche').value },
-      besten: { spalte: besteSpalte, kategorie: $('besten-kategorie').value },
+      besten: { spalte: besteSpalte, kategorie: $('besten-kategorie').value, geraet: bestenGeraet },
       profilTab: profilTabJetzt, anpassenArt,
     }));
   } catch { /* egal */ }
@@ -2507,6 +2524,7 @@ function zustandWiederherstellen() {
     besteSpalte = ['siege', 'punkte', 'sprint'].includes(z.besten.spalte) ? z.besten.spalte : 'siege';
     document.querySelectorAll('#besten-reiter .umschalter-knopf').forEach(x => { x.classList.toggle('aktiv', x.dataset.spalte === besteSpalte); x.setAttribute('aria-selected', x.dataset.spalte === besteSpalte); });
     if (z.besten.kategorie && KATEGORIEN[z.besten.kategorie]) { $('besten-kategorie').value = z.besten.kategorie; bestenFeld?.aktualisieren(); }
+    if (['pc', 'handy'].includes(z.besten.geraet)) { bestenGeraet = z.besten.geraet; bestenGeraetZeigen(); }
   }
   if (z.anpassenArt) anpassenArt = z.anpassenArt;
   if (z.profilTab && z.hash?.startsWith('#/profil')) setTimeout(() => { if (!$('s-profil').hidden) profilTab(z.profilTab); }, 700);
@@ -2586,7 +2604,7 @@ async function sprintStart(kategorie = 'flaggen') {
 
 function sprintZiehen() {
   const s = sprint;
-  const f = sprintFrage(s.kategorie, s.punkte + s.vorrat.length, s.benutzt, s.region, { variante: s.variante, arten: s.arten });
+  const f = sprintFrage(s.kategorie, s.punkte + s.vorrat.length, s.benutzt, s.region, { variante: s.variante, arten: s.arten, auswahl: HANDY });
   fragenVorladen([f]); // Bilder schon mal laden, damit es ohne Warten weitergeht
   s.vorrat.push(f);
 }
@@ -2701,6 +2719,8 @@ async function sprintEnde() {
   $('sprint-verpasst-bereich').hidden = !s.verpasst.length;
   const alt = s.uebung ? 0 : sprintRekord(s.kategorie);
   const neuerRekord = !s.uebung && s.punkte > alt && s.punkte > 0;
+  // Für den Ruhm zählt je Kategorie der bessere Rekord von Handy und PC
+  const ruhmAlt = s.uebung ? 0 : Math.max(sprintRekord(s.kategorie, false), sprintRekord(s.kategorie, true));
   // Werte
   const wert = (zahl, text) => `<div><b>${zahl}</b><span>${text}</span></div>`;
   const werteZeichnen = platz => {
@@ -2725,22 +2745,22 @@ async function sprintEnde() {
   if (s.uebung) return;
   if (ich && online()) {
     const vorher = ich.ruhm || 0;
-    const neu = await sprintEintragen(s.punkte, s.kategorie);
-    if (typeof neu === 'number') ich.rekorde = { ...(ich.rekorde || {}), [s.kategorie]: neu };
+    const neu = await sprintEintragen(s.punkte, geraetKat(s.kategorie));
+    if (typeof neu === 'number') ich.rekorde = { ...(ich.rekorde || {}), [geraetKat(s.kategorie)]: neu };
     ruhmNachladen(vorher).then(plus => {
       if (plus == null || plus <= 0 || sprint !== s) return;
-      ruhmAufschluesseln($('sprint-ruhm'), vorher, [['Sprint gespielt', 4], [`${s.punkte} ${s.punkte === 1 ? 'Treffer' : 'Treffer'}`, s.punkte], neuerRekord && alt ? ['Rekord verbessert', s.punkte - alt] : neuerRekord ? ['Erster Rekord', s.punkte] : null], plus);
+      ruhmAufschluesseln($('sprint-ruhm'), vorher, [['Sprint gespielt', 4], [`${s.punkte} ${s.punkte === 1 ? 'Treffer' : 'Treffer'}`, s.punkte], s.punkte > ruhmAlt ? (ruhmAlt ? ['Rekord verbessert', s.punkte - ruhmAlt] : ['Erster Rekord', s.punkte]) : null], plus);
       setTimeout(ruhmPruefen, 2600);
     });
     // Saisonplatz in dieser Kategorie
     const start = new Date(); start.setDate(1); start.setHours(0, 0, 0, 0);
-    sprintBestenliste(s.kategorie, start.toISOString()).then(l => {
+    sprintBestenliste(geraetKat(s.kategorie), start.toISOString()).then(l => {
       if (sprint !== s) return;
       const i = l.findIndex(p => p.id === ich.id);
       werteZeichnen(i >= 0 ? `#${i + 1}` : 'ab 16');
     }).catch(() => werteZeichnen('–'));
   } else if (s.punkte > alt) {
-    try { localStorage.setItem('quizbude.sprint.gast.' + s.kategorie, s.punkte); } catch { /* egal */ }
+    try { localStorage.setItem('quizbude.sprint.gast.' + geraetKat(s.kategorie), s.punkte); } catch { /* egal */ }
   }
 }
 

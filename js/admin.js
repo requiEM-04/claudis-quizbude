@@ -1,7 +1,8 @@
-import { VERSION } from './config.js?v=0.19.4';
-import { adminClient, adminAnmelden } from './server.js?v=0.19.4';
-import { ruhmInfo, wappen, stilVon, bildVon } from './ruhm.js?v=0.19.4';
-import { kopfLesen, kopfBild } from './koepfe.js?v=0.19.4';
+import { VERSION } from './config.js?v=0.20.0';
+import { adminClient, adminAnmelden } from './server.js?v=0.20.0';
+import { ruhmInfo, wappen, stilVon, bildVon } from './ruhm.js?v=0.20.0';
+import { kopfLesen, kopfBild } from './koepfe.js?v=0.20.0';
+import { basisKat, istHandyKat } from './geraet.js?v=0.20.0';
 
 // Admin-Bereich: eigenes Konto, eigene Sitzung (quizbude.admin), alles läuft über admin_*-Funktionen mit Protokoll
 const $ = id => document.getElementById(id);
@@ -214,7 +215,7 @@ function detailZeichnen() {
       <button class="ad-zu" type="button" data-aktion="zu" aria-label="Schließen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </header>
     <div class="ad-werte">${wert(p.spiele, 'Spiele')}${wert(p.siege, 'Siege')}${wert(p.punkte, 'Punkte')}${wert(p.richtig, 'Richtig')}${wert(p.sprints, 'Sprints')}${wert(p.sprint_treffer, 'Treffer')}</div>
-    ${rekorde.length ? `<div class="ad-rekorde">${rekorde.map(([k, v]) => `<span>${esc(KAT[k] || k)} <b>${zahl(v)}</b></span>`).join('')}</div>` : ''}
+    ${rekorde.length ? `<div class="ad-rekorde">${rekorde.map(([k, v]) => `<span>${esc(KAT[basisKat(k)] || k)}${istHandyKat(k) ? ' (Handy)' : ''} <b>${zahl(v)}</b></span>`).join('')}</div>` : ''}
 
     <div class="ad-aktionen">
       <section>

@@ -1,14 +1,14 @@
-import { LAENDER } from './laender.js?v=0.19.4';
-import { WISSEN, WISSEN_THEMEN } from './wissen.js?v=0.19.4';
-import { EMOJI, EMOJI_THEMEN } from './emoji.js?v=0.19.4';
-import { kanon } from './kanon.js?v=0.19.4';
-import { LAND, AUSWAHL, pruefe, mischen, flaggeUrl, abgleichen } from './abgleich.js?v=0.19.4';
-import { karteLaden, ringeAlle } from './weltkarte.js?v=0.19.4';
-import { nachbarKarte } from './nachbarkarte.js?v=0.19.4';
-import { GRENZEN } from './grenzen.js?v=0.19.4';
-import { SCHAETZEN, SCHAETZ_THEMEN } from './schaetzen.js?v=0.19.4';
-import { MEHR_THEMEN } from './mehr.js?v=0.19.4';
-import { SILBEN } from './silben.js?v=0.19.4';
+import { LAENDER } from './laender.js?v=0.20.0';
+import { WISSEN, WISSEN_THEMEN } from './wissen.js?v=0.20.0';
+import { EMOJI, EMOJI_THEMEN } from './emoji.js?v=0.20.0';
+import { kanon } from './kanon.js?v=0.20.0';
+import { LAND, AUSWAHL, pruefe, mischen, flaggeUrl, abgleichen } from './abgleich.js?v=0.20.0';
+import { karteLaden, ringeAlle } from './weltkarte.js?v=0.20.0';
+import { nachbarKarte } from './nachbarkarte.js?v=0.20.0';
+import { GRENZEN } from './grenzen.js?v=0.20.0';
+import { SCHAETZEN, SCHAETZ_THEMEN } from './schaetzen.js?v=0.20.0';
+import { MEHR_THEMEN } from './mehr.js?v=0.20.0';
+import { SILBEN } from './silben.js?v=0.20.0';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const zahl = n => n.toLocaleString('de-DE');
@@ -18,7 +18,7 @@ let UMRISSE = null;
 let umrisseLaeuft = null;
 export function umrisseLaden() {
   if (UMRISSE) return Promise.resolve(UMRISSE);
-  umrisseLaeuft ||= import('./umrisse.js?v=0.19.4').then(m => { UMRISSE = m.UMRISSE; return UMRISSE; });
+  umrisseLaeuft ||= import('./umrisse.js?v=0.20.0').then(m => { UMRISSE = m.UMRISSE; return UMRISSE; });
   return umrisseLaeuft;
 }
 export const umrisseDa = () => !!UMRISSE;
@@ -106,7 +106,7 @@ export function schaetzWertung(f, wert) {
 // Die Wortliste ist groß und kommt erst, wenn Bombe gespielt wird
 let BOMBE = null, bombeLaeuft = null;
 export function bombeLaden() {
-  bombeLaeuft ||= import('./bombe-woerter.js?v=0.19.4').then(m => {
+  bombeLaeuft ||= import('./bombe-woerter.js?v=0.20.0').then(m => {
     const woerter = new Set(); let vorher = '';
     for (const z of m.WOERTER.split('\n')) { const w = vorher.slice(0, z.charCodeAt(0) - 48) + z.slice(1); woerter.add(w); vorher = w; }
     BOMBE = { woerter, beispiele: m.BEISPIELE.split(' ') };
@@ -495,7 +495,9 @@ export function sprintFrage(kategorie, stand, benutzt, region = null, opt = {}) 
   if (!pool.length) { for (const b of [...benutzt]) if (b.startsWith(k + ':')) benutzt.delete(b); pool = kat.pool('alle', v); }
   const x = pool[Math.floor(Math.random() * pool.length)];
   benutzt.add(id(x));
-  return kat.frage(x, !kat.tippen || kategorie === 'gemischt', undefined, { v: v ?? undefined, zeit: k === 'bombe' ? 12 : 8 });
+  // opt.auswahl (Handy): Tipp-Kategorien mit 4 Antworten, Wörter und Zahlen tippt man weiter ein
+  const mitAuswahl = !kat.tippen || kategorie === 'gemischt' || (!!opt.auswahl && !kat.nurTippen && !kat.zahl);
+  return kat.frage(x, mitAuswahl, undefined, { v: v ?? undefined, zeit: k === 'bombe' ? 12 : 8 });
 }
 
 export function fragenBauen({ kategorie = 'flaggen', auswahl, runden, modus, ziel, variante, arten: gewaehlt, zeit }) {

@@ -2,7 +2,7 @@
 
 ## Aktuell (25.11.2026)
 
-- **Version:** 0.19.4
+- **Version:** 0.20.0
 - **Live:** https://requiem-04.github.io/claudis-quizbude/ (Repo `requiEM-04/claudis-quizbude`, Branch `main`, GitHub Pages)
 - **Supabase wird mitbenutzt (ab Dez. 2026):** Ein zweites Spiel von Colin mit eigenem Repo speichert seine Daten in diesem Projekt, mit eigenen Tabellen, Funktionen und Kanälen unter eigenem Kürzel. Es meldet sich mit den Quizbude-Konten an (gleiche Umwandlung `mailVon`/`pw`, eigener `storageKey`). Deshalb `mailVon`, `pw`, die Namensregeln und `qb_neuer_nutzer` nicht ändern, ohne das andere Spiel mitzudenken. Beide Seiten liegen unter requiem-04.github.io und teilen sich `localStorage`.
 - **Server:** Supabase-Projekt `quizbude` (Ref `jgvjjjiwfjxynbzjaxsg`, Frankfurt), E-Mail-Bestätigung aus, Realtime mit öffentlichen Kanälen.
@@ -188,6 +188,7 @@
 
 - **Neu in 0.19.3:** Saisonplatz aus der Liste links wieder raus (Colin), dort steht nur noch der Rekord.
 - **Neu in 0.19.4:** Auf Hintergründen (`body[data-hg]`) bekommt alles, was direkt auf dem Bild steht, eine leichte durchsichtige Unterlage (Colin): Zeilen der Sprint-Liste, Gruppentitel als Pille (Text jetzt in `<span>`, der Farbpunkt hängt am Span), Unterzeilen in Seitenköpfen und der Kategorien-Text als Kästchen, „197 Länder“, Saison-Spalte und Fußzeile. Überschriften, Begrüßung und Profilkopf bekommen einen weichen dunklen Schatten. Werte in `--unterton`, `--unterton-stark`, `--unterton-halo`. Ohne Hintergrund bleibt alles wie vorher. Test-Backend: Testkonten haben den Dezember-Hinweis „Winterzauber“ schon gesehen.
+- **Neu in 0.20.0:** Handy und PC getrennt (Colin, 01.12.): Handy = Touch als Hauptbedienung (`(hover: none) and (pointer: coarse)`, auch Tablets), `js/geraet.js`. Im Sprint bekommen Tipp-Kategorien am Handy 4 Antworten (falsch kostet 5 s), Bombe und Schätzfragen bleiben zum Eintippen. Sprint-Rekorde und Sprint-Bestenliste laufen je Gerät: Handy-Läufe haben die Kategorie mit Endung `-h` (`flaggen-h`) in `sprint_laeufe` und `profile.rekorde`, Saison-Abzeichen dadurch auch getrennt („Sprint Flaggen (Handy)“). Bestenliste Reiter Sprint mit Umschalter PC/Handy (zuerst das eigene Gerät), Sprint-Seite zeigt Werte und Saison fürs eigene Gerät, Profil und Spielerfenster zeigen Handy-Rekorde extra. Räume: Einstellung gilt für alle, wer am Handy einen Raum aufmacht, startet bei Tipp-Kategorien mit „Zur Auswahl“. Punkte und Siege bleiben gemeinsam. Ruhm, Abzeichen und Tagesaufgaben zählen je Kategorie den besseren Rekord von PC und Handy. Migration 015 am 01.12. eingespielt und mit zurückgerolltem Testkonto geprüft. Neuer Test `werkzeuge/test/handytest.py`.
 - **Neu in 0.19.2:** Sprint-Auswahl aufgeräumt: Liste mit einer Zeile je Kategorie und Spalte „Rekord“ statt Marken und Beschriftung in jeder Zeile. Ab 1440 px drei Spalten (Liste, Vorschau, Beste der Saison mit Top 10), Seite dafür bis 1600 px breit; darunter bleibt die Saison in der Vorschau.
 - **Neu in 0.19.1:** Profilbild-Editor: Klick auf den Wert bei Frisur, Brille, Bart oder Oberteil klappt eine Liste mit allen Möglichkeiten am eigenen Kopf auf (feste 50-px-Kacheln, Scrollstand bleibt beim Wählen, nur eine Liste offen).
 - **Neu in 0.19.0:**
@@ -252,7 +253,7 @@
 ## Ablauf bei Updates
 
 1. Änderungen machen, `python3 werkzeuge/release.py <version>`.
-2. Lokal testen: `python3 -m http.server 8765`, dann `python3 werkzeuge/test/spieltest.py` (Flaggen, Chatfilter, Falschantworten, Gastgeber-Wechsel), `python3 werkzeuge/test/kategorientest.py` (jede Kategorie, Bilder nach /tmp) und `python3 werkzeuge/test/sprinttest.py` (Sprint, Lernen, Profil, Zurück-Taste).
+2. Lokal testen: `python3 -m http.server 8765`, dann `python3 werkzeuge/test/spieltest.py` (Flaggen, Chatfilter, Falschantworten, Gastgeber-Wechsel), `python3 werkzeuge/test/kategorientest.py` (jede Kategorie, Bilder nach /tmp) und `python3 werkzeuge/test/sprinttest.py` (Sprint, Lernen, Profil, Zurück-Taste) und `python3 werkzeuge/test/handytest.py` (Handy gegen PC).
 3. Länderdaten neu bauen (nur bei Änderungen an Namen/Hauptstädten): `node werkzeuge/daten_bauen.mjs <ordner mit node_modules von svg-country-flags + world-countries>`, danach Flaggen mit svgo optimieren.
 4. Commit + `git push origin HEAD:main`, nach ca. 1 Minute live (Strg+F5).
 5. Datenbank-Änderungen im Supabase-SQL-Editor einspielen und in `werkzeuge/schema.sql` nachziehen.
