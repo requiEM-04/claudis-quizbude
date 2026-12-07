@@ -1,5 +1,5 @@
-import { LAENDER } from './laender.js?v=0.20.0';
-import { kanon } from './kanon.js?v=0.20.0';
+import { LAENDER } from './laender.js?v=0.21.0';
+import { kanon } from './kanon.js?v=0.21.0';
 
 export const LAND = Object.fromEntries(LAENDER.map(l => [l.code, l]));
 const WEM = new Map();
@@ -46,15 +46,19 @@ export function pruefe(eingabe, code) {
   return abgleichen(eingabe, LAND[code].antworten, k => { const anderes = WEM.get(k); return !!anderes && anderes !== code; });
 }
 
+// Inseln und Gebiete (Färöer, Guam …) sind nur dabei, wenn man sie ausdrücklich wählt
 export const AUSWAHL = {
   bekannt: { name: 'Bekannte Flaggen', filter: l => l.bekannt },
-  alle: { name: 'Alle Länder', filter: () => true },
-  europa: { name: 'Europa', filter: l => l.region === 'europa' },
-  afrika: { name: 'Afrika', filter: l => l.region === 'afrika' },
-  asien: { name: 'Asien', filter: l => l.region === 'asien' },
-  amerika: { name: 'Amerika', filter: l => l.region === 'amerika' },
-  ozeanien: { name: 'Ozeanien', filter: l => l.region === 'ozeanien' },
+  alle: { name: 'Alle Länder', filter: l => !l.gebiet },
+  europa: { name: 'Europa', filter: l => l.region === 'europa' && !l.gebiet },
+  afrika: { name: 'Afrika', filter: l => l.region === 'afrika' && !l.gebiet },
+  asien: { name: 'Asien', filter: l => l.region === 'asien' && !l.gebiet },
+  amerika: { name: 'Amerika', filter: l => l.region === 'amerika' && !l.gebiet },
+  ozeanien: { name: 'Ozeanien', filter: l => l.region === 'ozeanien' && !l.gebiet },
+  gebiete: { name: 'Inseln und Gebiete', filter: l => l.gebiet },
+  mitgebieten: { name: 'Länder, Inseln und Gebiete', filter: () => true },
 };
+export const MIT_GEBIETEN = new Set(['gebiete', 'mitgebieten']);
 
 export function mischen(arr) {
   const a = arr.slice();

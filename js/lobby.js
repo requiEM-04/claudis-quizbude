@@ -1,4 +1,4 @@
-import { sb } from './server.js?v=0.20.0';
+import { sb } from './server.js?v=0.21.0';
 
 // Ein gemeinsamer Kanal, in dem Gastgeber ihre offenen Räume anzeigen.
 let kanal = null;

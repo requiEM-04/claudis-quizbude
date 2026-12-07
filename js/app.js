@@ -1,31 +1,31 @@
-import { VERSION } from './config.js?v=0.20.0';
+import { VERSION } from './config.js?v=0.21.0';
 import {
   online, nameFehler, registrieren, anmelden, abmelden, sitzungHolen, profilLaden, profilSpeichern,
   bestenliste, spieleSeit, alleProfile, sprintEintragen, sprintBestenliste, rangVon, spielerAnzahl, spieleVon, sb,
   adminAnmelden, istAdminName, konfigLaden, adminEinrichten, einrichtungOffen, abzeichenVon, saisonAbschliessen, winterquestStand,
   freundeListe, freundAnfragen, freundAntworten, freundEntfernen,
-} from './server.js?v=0.20.0';
-import { lobbyStart, lobbyAbo, lobbyStopp } from './lobby.js?v=0.20.0';
-import { Raum, codeNeu, STANDARD, TIPPFEHLER_ABZUG } from './raum.js?v=0.20.0';
-import { LAND, pruefe, flaggeUrl } from './abgleich.js?v=0.20.0';
+} from './server.js?v=0.21.0';
+import { lobbyStart, lobbyAbo, lobbyStopp } from './lobby.js?v=0.21.0';
+import { Raum, codeNeu, STANDARD, TIPPFEHLER_ABZUG } from './raum.js?v=0.21.0';
+import { LAND, pruefe, flaggeUrl } from './abgleich.js?v=0.21.0';
 import {
   KATEGORIEN, KATEGORIE_REIHE, KATEGORIE_GRUPPEN, SPRINT_REIHE, mehrWert, bombeLaden, bombeBenutzt, bombeGrund, bombeZuletzt, bombeSvg, kategorieVon, optionSchluessel, richtigeWahl, umrisseDa, umrisseLaden,
   sprintFrage, pruefeFrage, fragenVorladen, kanon, ARTEN as GEMISCHT_ARTEN, gemischtArten, alleArten, varianteVon, zahlLesen, schaetzWertung, zahlText,
-} from './kategorien.js?v=0.20.0';
-import { LAENDER } from './laender.js?v=0.20.0';
-import { auswahlfeld } from './auswahlfeld.js?v=0.20.0';
-import { HANDY, geraetKat, basisKat, istHandyKat, handyAuswahl } from './geraet.js?v=0.20.0';
-import { KATEGORIE_SYMBOL } from './symbole.js?v=0.20.0';
-import { konfetti } from './konfetti.js?v=0.20.0';
-import { karteBauen, karteLaden, auswerten } from './weltkarte.js?v=0.20.0';
-import { STUFEN, ERFOLGE, erfolgStand, emblem, wertungName, saisonName, saisonKurz, vitrineLesen, SKINS, skinVon, skinVonId, skinStand, skinBedingung } from './abzeichen.js?v=0.20.0';
+} from './kategorien.js?v=0.21.0';
+import { LAENDER } from './laender.js?v=0.21.0';
+import { auswahlfeld } from './auswahlfeld.js?v=0.21.0';
+import { HANDY, geraetKat, basisKat, istHandyKat, handyAuswahl } from './geraet.js?v=0.21.0';
+import { KATEGORIE_SYMBOL } from './symbole.js?v=0.21.0';
+import { konfetti } from './konfetti.js?v=0.21.0';
+import { karteBauen, karteLaden, auswerten } from './weltkarte.js?v=0.21.0';
+import { STUFEN, ERFOLGE, erfolgStand, emblem, wertungName, saisonName, saisonKurz, vitrineLesen, SKINS, skinVon, skinVonId, skinStand, skinBedingung } from './abzeichen.js?v=0.21.0';
 import {
   RAENGE, BILDER, ARTEN, JOKER, SONDER, sonderVon, sonderFrei, WINTERQUEST, questGeschafft, ruhmInfo, stufeVon, stufeInfo, wappen, effektHtml, rahmenDeko, stilVon, istFrei, freiAb, neuFrei,
-  belohnungName, rangVonId, symbol, symbolSvg, SCHWELLEN, flockeSvg, bildVon, BILD_ARTEN } from './ruhm.js?v=0.20.0';
-import { freundeStart, freundeStopp, freundeOrt, istOnline, onlineAbo, einladungAbo, anfrageAbo, einladen, anfrageMelden } from './freunde.js?v=0.20.0';
-import { FIGUREN, FREIE_FIGUREN, KREISE, RINGE, GESTEN, figurSvg, figurAusEmoji, figurVonId, bildFrei, bildFreiAb, bildEintrag, suchtVon } from './figuren.js?v=0.20.0';
-import { KOPF_TEILE, kopfLesen, kopfSchreiben, kopfBild, kopfWerte, zufallsStart, HELL } from './koepfe.js?v=0.20.0';
-import { EMOTES, emoteVonId, emoteFrei, emoteHinweis, emoteImg, chatHtml, emoteErgaenzen, emotesAbStufe } from './emotes.js?v=0.20.0';
+  belohnungName, rangVonId, symbol, symbolSvg, SCHWELLEN, flockeSvg, bildVon, BILD_ARTEN } from './ruhm.js?v=0.21.0';
+import { freundeStart, freundeStopp, freundeOrt, istOnline, onlineAbo, einladungAbo, anfrageAbo, einladen, anfrageMelden } from './freunde.js?v=0.21.0';
+import { FIGUREN, FREIE_FIGUREN, KREISE, RINGE, GESTEN, figurSvg, figurAusEmoji, figurVonId, bildFrei, bildFreiAb, bildEintrag, suchtVon } from './figuren.js?v=0.21.0';
+import { KOPF_TEILE, kopfLesen, kopfSchreiben, kopfBild, kopfWerte, zufallsStart, HELL } from './koepfe.js?v=0.21.0';
+import { EMOTES, emoteVonId, emoteFrei, emoteHinweis, emoteImg, chatHtml, emoteErgaenzen, emotesAbStufe } from './emotes.js?v=0.21.0';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1122,7 +1122,7 @@ function sprintVorschauZeichnen() {
   const opt = [];
   const zeile = (titel, inhalt, erkl) => `<span class="sv-l">${esc(titel)}</span><div class="sv-wahl">${inhalt}${erkl ? `<small>${esc(erkl)}</small>` : ''}</div>`;
   if (k === 'hauptstaedte') opt.push(zeile('Richtung', sprintKnoepfe('ri', [['land', 'Land → Stadt'], ['stadt', 'Stadt → Land']], sprintRichtung, 'Richtung'), 'Jede Richtung hat ihren eigenen Rekord.'));
-  if (REGION_KATEGORIEN.includes(kk)) opt.push(zeile('Region', sprintKnoepfe('r', Object.entries(REGIONEN_SPRINT), sprintRegion, 'Region'), sprintRegion !== 'alle' ? 'Gilt für alle Länder-Kategorien im Sprint.' : ''));
+  if (REGION_KATEGORIEN.includes(kk)) { const rw = regionPasst(sprintRegion, kk) ? sprintRegion : 'alle'; opt.push(zeile('Region', sprintKnoepfe('r', Object.entries(REGIONEN_SPRINT).filter(([r]) => regionPasst(r, kk)), rw, 'Region'), rw !== 'alle' ? 'Gilt für alle Länder-Kategorien im Sprint.' : '')); }
   if (VARIANTEN_KATEGORIEN.includes(k)) {
     const jetzt = varianteVon(kat, sprintVarianten[k]);
     const werte = Object.entries(kat.varianten.werte).map(([v, n]) => [v, n.split(':')[0].split(',')[0], n]);
@@ -1251,7 +1251,7 @@ function raumAufmachen(kategorie) {
 }
 
 // ---------- Nachschlagen ----------
-const REGIONEN = { alle: 'Alle', europa: 'Europa', afrika: 'Afrika', asien: 'Asien', amerika: 'Amerika', ozeanien: 'Ozeanien' };
+const REGIONEN = { alle: 'Alle', europa: 'Europa', afrika: 'Afrika', asien: 'Asien', amerika: 'Amerika', ozeanien: 'Ozeanien', gebiete: 'Inseln und Gebiete' };
 let lernenArt = 'flaggen';
 let lernenRegion = 'alle';
 let UMRISSE_LERNEN = null;
@@ -1260,7 +1260,11 @@ const STADT_NACHLESEN = {
   BZ: 'Belmopan', DJ: 'Dschibuti', GT: 'Guatemala-Stadt', KW: 'Kuwait-Stadt', LU: 'Luxemburg', MX: 'Mexiko-Stadt',
   MC: 'Monaco', PA: 'Panama-Stadt', SM: 'San Marino', SG: 'Singapur', VA: 'Vatikanstadt',
   IL: 'Jerusalem (international umstritten)', PS: 'Ramallah (Regierungssitz, umstritten)',
+  GI: 'Gibraltar', KY: 'George Town', NF: 'Kingston', MS: 'Brades (Plymouth ist verlassen)', TK: 'keine feste, wechselt reihum',
 };
+// Zu wem ein Gebiet gehört; wo „gehört zu“ nicht ganz passt, steht es genauer da
+const ZU_TEXT = { CK: 'frei verbunden mit Neuseeland', NU: 'frei verbunden mit Neuseeland', GG: 'Britische Krone', JE: 'Britische Krone', IM: 'Britische Krone', EH: 'umstritten (Marokko und die Westsahara)' };
+const zuText = l => ZU_TEXT[l.code] || (l.zu ? LAND[l.zu]?.name : 'umstritten');
 const stadtVon = l => l.stadt || STADT_NACHLESEN[l.code] || '';
 
 const umrissSvg = (code, klasse = '') => UMRISSE_LERNEN?.[code]
@@ -1295,10 +1299,10 @@ function lernenZeigen() {
 
 function lernenZeichnen() {
   const q = kanon($('lernen-suche').value);
-  let liste = LAENDER.filter(l => lernenRegion === 'alle' || l.region === lernenRegion);
+  let liste = LAENDER.filter(l => lernenRegion === 'gebiete' ? l.gebiet : !l.gebiet && (lernenRegion === 'alle' || l.region === lernenRegion));
   if (lernenArt === 'umrisse') liste = liste.filter(l => l.umriss);
   if (q) liste = liste.filter(l => l.antworten.some(a => a.includes(q)) || (l.stadtAntworten || []).some(a => a.includes(q)) || kanon(stadtVon(l)).includes(q));
-  $('lernen-anzahl').textContent = liste.length === 1 ? '1 Land' : `${liste.length} Länder`;
+  $('lernen-anzahl').textContent = lernenRegion === 'gebiete' ? (liste.length === 1 ? '1 Gebiet' : `${liste.length} Inseln und Gebiete`) : liste.length === 1 ? '1 Land' : `${liste.length} Länder`;
   $('lernen-raster').innerHTML = liste.length ? liste.map(l => `
     <li><button class="lern-karte" data-c="${l.code}">
       <span class="lern-bild">${lernenArt === 'umrisse' ? umrissSvg(l.code) : `<img src="${flaggeUrl(l.code)}" alt="" loading="lazy" decoding="async">`}</span>
@@ -1315,6 +1319,7 @@ function lernenDetail(code) {
     <dl class="detail-daten">
       ${stadtVon(l) ? `<dt>Hauptstadt</dt><dd>${esc(stadtVon(l))}${l.stadtAuch ? `<span class="detail-auch">zählt auch: ${l.stadtAuch.map(esc).join(', ')}</span>` : ''}</dd>` : ''}
       <dt>Fläche</dt><dd>${l.flaeche.toLocaleString('de-DE')} km²</dd>
+      ${l.gebiet ? `<dt>Gehört zu</dt><dd>${esc(zuText(l))}</dd>` : ''}
       <dt>Kontinent</dt><dd>${REGIONEN[l.region] || '–'}</dd>
       ${l.auch ? `<dt>Zählt auch</dt><dd>${l.auch.map(esc).join(', ')}</dd>` : ''}
     </dl>
@@ -2566,7 +2571,7 @@ async function sprintStart(kategorie = 'flaggen') {
   if (sprintWahl === 'hauptstaedte') sprintRichtung = kategorie === 'stadtland' ? 'stadt' : 'land';
   try { localStorage.setItem('quizbude.sprintWahl', sprintWahl); localStorage.setItem('quizbude.sprintRichtung', sprintRichtung); } catch { /* egal */ }
   zeige('sprint');
-  const region = REGION_KATEGORIEN.includes(kategorie) && sprintRegion !== 'alle' ? sprintRegion : null;
+  const region = REGION_KATEGORIEN.includes(kategorie) && sprintRegion !== 'alle' && regionPasst(sprintRegion, kategorie) ? sprintRegion : null;
   const kk = KATEGORIEN[kategorie === 'stadtland' ? 'hauptstaedte' : kategorie];
   const variante = varianteVon(kk, sprintVarianten[kategorie]);
   const arten = kategorie === 'gemischt' && !alleArten(sprintArten) ? gemischtArten(sprintArten) : null;
@@ -2799,14 +2804,16 @@ function ruhmAufschluesseln(box, vorher, posten, gesamt) {
 const REGION_KATEGORIEN = ['flaggen', 'karte', 'umrisse', 'hauptstaedte', 'stadtland', 'nachbarn', 'buchstaben'];
 let sprintRichtung = (() => { try { return localStorage.getItem('quizbude.sprintRichtung') === 'stadt' ? 'stadt' : 'land'; } catch { return 'land'; } })();
 const sprintKat = k => (k === 'hauptstaedte' && sprintRichtung === 'stadt' ? 'stadtland' : k);
-const REGIONEN_SPRINT = { alle: 'Alle', europa: 'Europa', afrika: 'Afrika', asien: 'Asien', amerika: 'Amerika', ozeanien: 'Ozeanien' };
+const REGIONEN_SPRINT = { alle: 'Alle', europa: 'Europa', afrika: 'Afrika', asien: 'Asien', amerika: 'Amerika', ozeanien: 'Ozeanien', gebiete: 'Inseln und Gebiete' };
+// „Inseln und Gebiete“ nur, wo es genug davon gibt (nicht bei Nachbarn und Umrissen)
+const regionPasst = (r, kk) => r !== 'gebiete' || 'gebiete' in (KATEGORIEN[kk]?.auswahlen || {});
 let sprintRegion = (() => { try { return localStorage.getItem('quizbude.sprintRegion') || 'alle'; } catch { return 'alle'; } })();
 if (!REGIONEN_SPRINT[sprintRegion]) sprintRegion = 'alle';
 // Weitere Einstellungen im Sprint: Variante je Kategorie und was in „Gemischt“ vorkommt (alles außer Standard ist Übung)
 const VARIANTEN_KATEGORIEN = ['flaggen', 'nachbarn', 'buchstaben'];
 let sprintVarianten = (() => { try { return JSON.parse(localStorage.getItem('quizbude.sprintVarianten') || '{}') || {}; } catch { return {}; } })();
 let sprintArten = (() => { try { const a = JSON.parse(localStorage.getItem('quizbude.sprintArten') || 'null'); return Array.isArray(a) ? a : null; } catch { return null; } })();
-const sprintIstUebung = k => (sprintRegion !== 'alle' && REGION_KATEGORIEN.includes(k))
+const sprintIstUebung = k => (sprintRegion !== 'alle' && REGION_KATEGORIEN.includes(k) && regionPasst(sprintRegion, k))
   || (KATEGORIEN[k]?.varianten && varianteVon(KATEGORIEN[k], sprintVarianten[k]) !== KATEGORIEN[k].varianten.standard)
   || (k === 'gemischt' && !alleArten(sprintArten));
 

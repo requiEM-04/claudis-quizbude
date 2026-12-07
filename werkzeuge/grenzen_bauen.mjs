@@ -7,7 +7,7 @@ import { LAENDER } from '../js/laender.js';
 const basis = process.argv[2];
 if (!basis) { console.error('Ordner mit node_modules fehlt'); process.exit(1); }
 const welt = JSON.parse(readFileSync(join(basis, 'node_modules/world-countries/countries.json'), 'utf8'));
-const da = new Set(LAENDER.map(l => l.code));
+const da = new Set(LAENDER.filter(l => !l.gebiet).map(l => l.code)); // Gebiete haben keine Nachbarn im Spiel
 const cca2 = Object.fromEntries(welt.map(c => [c.cca3, c.cca2]));
 const grenzen = {};
 for (const c of welt) {

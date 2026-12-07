@@ -1,14 +1,14 @@
-import { LAENDER } from './laender.js?v=0.20.0';
-import { WISSEN, WISSEN_THEMEN } from './wissen.js?v=0.20.0';
-import { EMOJI, EMOJI_THEMEN } from './emoji.js?v=0.20.0';
-import { kanon } from './kanon.js?v=0.20.0';
-import { LAND, AUSWAHL, pruefe, mischen, flaggeUrl, abgleichen } from './abgleich.js?v=0.20.0';
-import { karteLaden, ringeAlle } from './weltkarte.js?v=0.20.0';
-import { nachbarKarte } from './nachbarkarte.js?v=0.20.0';
-import { GRENZEN } from './grenzen.js?v=0.20.0';
-import { SCHAETZEN, SCHAETZ_THEMEN } from './schaetzen.js?v=0.20.0';
-import { MEHR_THEMEN } from './mehr.js?v=0.20.0';
-import { SILBEN } from './silben.js?v=0.20.0';
+import { LAENDER } from './laender.js?v=0.21.0';
+import { WISSEN, WISSEN_THEMEN } from './wissen.js?v=0.21.0';
+import { EMOJI, EMOJI_THEMEN } from './emoji.js?v=0.21.0';
+import { kanon } from './kanon.js?v=0.21.0';
+import { LAND, AUSWAHL, MIT_GEBIETEN, pruefe, mischen, flaggeUrl, abgleichen } from './abgleich.js?v=0.21.0';
+import { karteLaden, ringeAlle } from './weltkarte.js?v=0.21.0';
+import { nachbarKarte } from './nachbarkarte.js?v=0.21.0';
+import { GRENZEN } from './grenzen.js?v=0.21.0';
+import { SCHAETZEN, SCHAETZ_THEMEN } from './schaetzen.js?v=0.21.0';
+import { MEHR_THEMEN } from './mehr.js?v=0.21.0';
+import { SILBEN } from './silben.js?v=0.21.0';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const zahl = n => n.toLocaleString('de-DE');
@@ -18,19 +18,27 @@ let UMRISSE = null;
 let umrisseLaeuft = null;
 export function umrisseLaden() {
   if (UMRISSE) return Promise.resolve(UMRISSE);
-  umrisseLaeuft ||= import('./umrisse.js?v=0.20.0').then(m => { UMRISSE = m.UMRISSE; return UMRISSE; });
+  umrisseLaeuft ||= import('./umrisse.js?v=0.21.0').then(m => { UMRISSE = m.UMRISSE; return UMRISSE; });
   return umrisseLaeuft;
 }
 export const umrisseDa = () => !!UMRISSE;
 
 const LAENDER_AUSWAHL = Object.fromEntries(Object.entries(AUSWAHL).map(([k, a]) => [k, a.name]));
+// Gebiete haben im Spiel keine Nachbarn, deshalb dort ohne Gebiete-Auswahl
+const LAENDER_AUSWAHL_OHNE_GEBIETE = Object.fromEntries(Object.entries(LAENDER_AUSWAHL).filter(([k]) => !MIT_GEBIETEN.has(k)));
+// Umrisse gibt es nur für wenige große Gebiete: dort nur „mit Gebieten“, nicht „nur Gebiete“
+const LAENDER_AUSWAHL_UMRISSE = Object.fromEntries(Object.entries(LAENDER_AUSWAHL).filter(([k]) => k !== 'gebiete'));
+const gleicheArt = (a, b) => !a.gebiet === !b.gebiet;
 const laenderPool = (auswahl, extra = () => true) => LAENDER.filter(l => (AUSWAHL[auswahl] || AUSWAHL.bekannt).filter(l) && extra(l));
 
-// drei falsche Länder, bevorzugt aus derselben Ecke der Welt
+// drei falsche Länder, bevorzugt aus derselben Ecke der Welt. Bei Ländern nur Länder,
+// bei Gebieten zuerst andere Gebiete, dann Länder aus der Gegend
 function nachbarn(l, passt = () => true, anzahl = 3) {
-  const nah = mischen(LAENDER.filter(x => x.code !== l.code && x.region === l.region && passt(x)));
-  const fern = mischen(LAENDER.filter(x => x.code !== l.code && x.region !== l.region && passt(x)));
-  return nah.concat(fern).slice(0, anzahl);
+  const kand = LAENDER.filter(x => x.code !== l.code && passt(x));
+  const nah = mischen(kand.filter(x => gleicheArt(x, l) && x.region === l.region));
+  const fern = mischen(kand.filter(x => gleicheArt(x, l) && x.region !== l.region));
+  const laender = l.gebiet ? mischen(kand.filter(x => !x.gebiet && x.region === l.region)) : [];
+  return (l.gebiet ? nah.concat(laender, fern) : nah.concat(fern)).slice(0, anzahl);
 }
 
 // Nachbarn: jedes Nachbarland zählt; ein anderes echtes Land ist sofort falsch (kein „knapp“)
@@ -70,7 +78,7 @@ const buchstabenZahl = n => n.replace(/[^\p{L}]/gu, '').length;
 // drei falsche Länder mit ähnlich langem Namen (sonst verrät die Länge die Antwort)
 function aehnlichLang(l) {
   const n = buchstabenZahl(l.name);
-  const nah = mischen(LAENDER.filter(x => x.code !== l.code && Math.abs(buchstabenZahl(x.name) - n) <= 1 && (!l.bekannt || x.bekannt)));
+  const nah = mischen(LAENDER.filter(x => x.code !== l.code && gleicheArt(x, l) && Math.abs(buchstabenZahl(x.name) - n) <= 1 && (!l.bekannt || x.bekannt)));
   return nah.concat(nachbarn(l).filter(x => !nah.includes(x))).slice(0, 3);
 }
 
@@ -106,7 +114,7 @@ export function schaetzWertung(f, wert) {
 // Die Wortliste ist groß und kommt erst, wenn Bombe gespielt wird
 let BOMBE = null, bombeLaeuft = null;
 export function bombeLaden() {
-  bombeLaeuft ||= import('./bombe-woerter.js?v=0.20.0').then(m => {
+  bombeLaeuft ||= import('./bombe-woerter.js?v=0.21.0').then(m => {
     const woerter = new Set(); let vorher = '';
     for (const z of m.WOERTER.split('\n')) { const w = vorher.slice(0, z.charCodeAt(0) - 48) + z.slice(1); woerter.add(w); vorher = w; }
     BOMBE = { woerter, beispiele: m.BEISPIELE.split(' ') };
@@ -190,7 +198,8 @@ export const KATEGORIEN = {
     pool: a => laenderPool(a),
     // ziel: 'land' | 'stadt' | 'beides' (Raum-Einstellung), im Sprint gemischt
     frage: (l, _mitOptionen, ziel = 'beides') => {
-      const stadt = l.stadt && (ziel === 'stadt' || (ziel !== 'land' && Math.random() < .45));
+      // Gebiete nur als Gebiet auf der Karte (für ihre Hauptstädte gibt es keine Kartenpunkte)
+      const stadt = l.stadt && !l.gebiet && (ziel === 'stadt' || (ziel !== 'land' && Math.random() < .45));
       return { k: 'karte', c: l.code, t: stadt ? 'stadt' : 'land' };
     },
     hinweis: f => f.t === 'stadt' ? 'Wo liegt diese Hauptstadt? Doppelklick setzt deinen Pin.' : 'Wo liegt dieses Land? Doppelklick setzt deinen Pin.',
@@ -221,7 +230,7 @@ export const KATEGORIEN = {
 
   umrisse: {
     name: 'Umrisse', text: 'Land an seiner Form erkennen', tippen: true, zeit: 15, land: true,
-    auswahlen: LAENDER_AUSWAHL, standard: 'bekannt',
+    auswahlen: LAENDER_AUSWAHL_UMRISSE, standard: 'bekannt',
     pool: a => laenderPool(a, l => l.umriss),
     frage: (l, mitOptionen) => ({ k: 'umrisse', c: l.code, ...(mitOptionen && { o: mischen([l.code, ...nachbarn(l, x => x.umriss).map(x => x.code)]) }) }),
     hinweis: () => 'Welches Land hat diese Form?',
@@ -269,14 +278,14 @@ export const KATEGORIEN = {
   // Nachbarn: Land ist gegeben, ein Nachbarland nennen (tippen: jedes zählt) oder das eine richtige auswählen
   nachbarn: {
     name: 'Nachbarn', text: 'Welche Länder grenzen aneinander?', tippen: true, zeit: 15, land: true,
-    auswahlen: LAENDER_AUSWAHL, standard: 'bekannt',
+    auswahlen: LAENDER_AUSWAHL_OHNE_GEBIETE, standard: 'bekannt',
     varianten: { titel: 'Schwierigkeit', werte: { leicht: 'Leicht, mit Karte', schwer: 'Schwer, ohne Karte' }, standard: 'leicht', kurz: { schwer: 'ohne Karte' } },
     pool: a => laenderPool(a, l => GRENZEN[l.code]),
     frage: (l, mitOptionen, _ziel, opt = {}) => {
       const v = opt.v === 'schwer' ? { v: 'schwer' } : {};
       if (!mitOptionen) return { k: 'nachbarn', c: l.code, ...v };
       const nb = GRENZEN[l.code], richtig = nb[Math.floor(Math.random() * nb.length)];
-      const keinNachbar = x => x.code !== l.code && !nb.includes(x.code);
+      const keinNachbar = x => x.code !== l.code && !nb.includes(x.code) && !x.gebiet;
       const falsch = mischen(LAENDER.filter(x => keinNachbar(x) && x.region === l.region && (!l.bekannt || x.bekannt)))
         .concat(mischen(LAENDER.filter(x => keinNachbar(x) && x.region === l.region))).concat(mischen(LAENDER.filter(keinNachbar)));
       const drei = [...new Set(falsch.map(x => x.code))].slice(0, 3);
@@ -386,7 +395,7 @@ export const KATEGORIEN = {
     pool: a => laenderPool(a),
     // zwei Länder, die sich deutlich genug unterscheiden
     frage: (l) => {
-      const pool = mischen(LAENDER.filter(x => x.code !== l.code && x.flaeche > 0 && (l.bekannt ? x.bekannt : true)));
+      const pool = mischen(LAENDER.filter(x => x.code !== l.code && x.flaeche > 0 && gleicheArt(x, l) && (l.bekannt ? x.bekannt : true)));
       const b = pool.find(x => Math.max(x.flaeche, l.flaeche) / Math.min(x.flaeche, l.flaeche) > 1.25) || pool[0];
       return { k: 'groesser', c: l.code, d: b.code, o: mischen([l.code, b.code]) };
     },

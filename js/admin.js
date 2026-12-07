@@ -1,8 +1,8 @@
-import { VERSION } from './config.js?v=0.20.0';
-import { adminClient, adminAnmelden } from './server.js?v=0.20.0';
-import { ruhmInfo, wappen, stilVon, bildVon } from './ruhm.js?v=0.20.0';
-import { kopfLesen, kopfBild } from './koepfe.js?v=0.20.0';
-import { basisKat, istHandyKat } from './geraet.js?v=0.20.0';
+import { VERSION } from './config.js?v=0.21.0';
+import { adminClient, adminAnmelden } from './server.js?v=0.21.0';
+import { ruhmInfo, wappen, stilVon, bildVon } from './ruhm.js?v=0.21.0';
+import { kopfLesen, kopfBild } from './koepfe.js?v=0.21.0';
+import { basisKat, istHandyKat } from './geraet.js?v=0.21.0';
 
 // Admin-Bereich: eigenes Konto, eigene Sitzung (quizbude.admin), alles läuft über admin_*-Funktionen mit Protokoll
 const $ = id => document.getElementById(id);

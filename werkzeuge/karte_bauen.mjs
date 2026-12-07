@@ -68,7 +68,7 @@ const fehlt = [];
 // Fälle, in denen Natural Earth eine andere Stadt als Hauptstadt führt oder die deutsche Schreibung stark abweicht
 const NAME_EN = { 'Peking': 'Beijing', 'Wien': 'Vienna', 'Rom': 'Rome', 'Prag': 'Prague', 'Warschau': 'Warsaw', 'Moskau': 'Moscow', 'Kopenhagen': 'Copenhagen', 'Kairo': 'Cairo', 'Lissabon': 'Lisbon', 'Brüssel': 'Brussels', 'Athen': 'Athens', 'Belgrad': 'Belgrade', 'Bukarest': 'Bucharest', 'Neu-Delhi': 'New Delhi', 'Jerewan': 'Yerevan', 'Taschkent': 'Tashkent', 'Kiew': 'Kyiv', 'Algier': 'Algiers', 'Damaskus': 'Damascus', 'Tiflis': 'Tbilisi', 'Nikosia': 'Nicosia', 'Valletta': 'Valletta', 'Tripolis': 'Tripoli', 'Mexiko-Stadt': 'Mexico City', 'Havanna': 'Havana', 'Sanaa': "Sanaa" };
 for (const l of LAENDER) {
-  if (!l.stadt) continue;
+  if (!l.stadt || l.gebiet) continue; // Gebiete: nur das Gebiet selbst auf der Karte, keine Hauptstadt
   const kand = ne.filter(p => p.iso_a2 === l.code && /Admin-0 capital/.test(p.featurecla || ''));
   const ziel = [norm(l.stadt), norm(NAME_EN[l.stadt])];
   let p = kand.find(c => ziel.includes(norm(c.name)) || ziel.includes(norm(c.nameascii)) || ziel.some(z => z && norm(c.namealt).includes(z)));
