@@ -1,4 +1,4 @@
-import { basisKat, istHandyKat } from './geraet.js?v=0.21.0';
+import { basisKat, istHandyKat } from './geraet.js?v=0.21.1';
 
 // Abzeichen: Erfolge in fünf Stufen von Bronze bis Diamant. Je höher, desto mehr Schmuck und Bewegung am Emblem.
 // Bis zu drei Abzeichen (auch Saison-Medaillen) liegen auf der Spielerkarte statt Spiele, Siege, Sprint.

@@ -1,31 +1,31 @@
-import { VERSION } from './config.js?v=0.21.0';
+import { VERSION } from './config.js?v=0.21.1';
 import {
   online, nameFehler, registrieren, anmelden, abmelden, sitzungHolen, profilLaden, profilSpeichern,
   bestenliste, spieleSeit, alleProfile, sprintEintragen, sprintBestenliste, rangVon, spielerAnzahl, spieleVon, sb,
   adminAnmelden, istAdminName, konfigLaden, adminEinrichten, einrichtungOffen, abzeichenVon, saisonAbschliessen, winterquestStand,
   freundeListe, freundAnfragen, freundAntworten, freundEntfernen,
-} from './server.js?v=0.21.0';
-import { lobbyStart, lobbyAbo, lobbyStopp } from './lobby.js?v=0.21.0';
-import { Raum, codeNeu, STANDARD, TIPPFEHLER_ABZUG } from './raum.js?v=0.21.0';
-import { LAND, pruefe, flaggeUrl } from './abgleich.js?v=0.21.0';
+} from './server.js?v=0.21.1';
+import { lobbyStart, lobbyAbo, lobbyStopp } from './lobby.js?v=0.21.1';
+import { Raum, codeNeu, STANDARD, TIPPFEHLER_ABZUG } from './raum.js?v=0.21.1';
+import { LAND, pruefe, flaggeUrl } from './abgleich.js?v=0.21.1';
 import {
   KATEGORIEN, KATEGORIE_REIHE, KATEGORIE_GRUPPEN, SPRINT_REIHE, mehrWert, bombeLaden, bombeBenutzt, bombeGrund, bombeZuletzt, bombeSvg, kategorieVon, optionSchluessel, richtigeWahl, umrisseDa, umrisseLaden,
   sprintFrage, pruefeFrage, fragenVorladen, kanon, ARTEN as GEMISCHT_ARTEN, gemischtArten, alleArten, varianteVon, zahlLesen, schaetzWertung, zahlText,
-} from './kategorien.js?v=0.21.0';
-import { LAENDER } from './laender.js?v=0.21.0';
-import { auswahlfeld } from './auswahlfeld.js?v=0.21.0';
-import { HANDY, geraetKat, basisKat, istHandyKat, handyAuswahl } from './geraet.js?v=0.21.0';
-import { KATEGORIE_SYMBOL } from './symbole.js?v=0.21.0';
-import { konfetti } from './konfetti.js?v=0.21.0';
-import { karteBauen, karteLaden, auswerten } from './weltkarte.js?v=0.21.0';
-import { STUFEN, ERFOLGE, erfolgStand, emblem, wertungName, saisonName, saisonKurz, vitrineLesen, SKINS, skinVon, skinVonId, skinStand, skinBedingung } from './abzeichen.js?v=0.21.0';
+} from './kategorien.js?v=0.21.1';
+import { LAENDER } from './laender.js?v=0.21.1';
+import { auswahlfeld } from './auswahlfeld.js?v=0.21.1';
+import { HANDY, geraetKat, basisKat, istHandyKat, handyAuswahl } from './geraet.js?v=0.21.1';
+import { KATEGORIE_SYMBOL } from './symbole.js?v=0.21.1';
+import { konfetti } from './konfetti.js?v=0.21.1';
+import { karteBauen, karteLaden, auswerten } from './weltkarte.js?v=0.21.1';
+import { STUFEN, ERFOLGE, erfolgStand, emblem, wertungName, saisonName, saisonKurz, vitrineLesen, SKINS, skinVon, skinVonId, skinStand, skinBedingung } from './abzeichen.js?v=0.21.1';
 import {
   RAENGE, BILDER, ARTEN, JOKER, SONDER, sonderVon, sonderFrei, WINTERQUEST, questGeschafft, ruhmInfo, stufeVon, stufeInfo, wappen, effektHtml, rahmenDeko, stilVon, istFrei, freiAb, neuFrei,
-  belohnungName, rangVonId, symbol, symbolSvg, SCHWELLEN, flockeSvg, bildVon, BILD_ARTEN } from './ruhm.js?v=0.21.0';
-import { freundeStart, freundeStopp, freundeOrt, istOnline, onlineAbo, einladungAbo, anfrageAbo, einladen, anfrageMelden } from './freunde.js?v=0.21.0';
-import { FIGUREN, FREIE_FIGUREN, KREISE, RINGE, GESTEN, figurSvg, figurAusEmoji, figurVonId, bildFrei, bildFreiAb, bildEintrag, suchtVon } from './figuren.js?v=0.21.0';
-import { KOPF_TEILE, kopfLesen, kopfSchreiben, kopfBild, kopfWerte, zufallsStart, HELL } from './koepfe.js?v=0.21.0';
-import { EMOTES, emoteVonId, emoteFrei, emoteHinweis, emoteImg, chatHtml, emoteErgaenzen, emotesAbStufe } from './emotes.js?v=0.21.0';
+  belohnungName, rangVonId, symbol, symbolSvg, SCHWELLEN, flockeSvg, bildVon, BILD_ARTEN } from './ruhm.js?v=0.21.1';
+import { freundeStart, freundeStopp, freundeOrt, istOnline, onlineAbo, einladungAbo, anfrageAbo, einladen, anfrageMelden } from './freunde.js?v=0.21.1';
+import { FIGUREN, FREIE_FIGUREN, KREISE, RINGE, GESTEN, figurSvg, figurAusEmoji, figurVonId, bildFrei, bildFreiAb, bildEintrag, suchtVon } from './figuren.js?v=0.21.1';
+import { KOPF_TEILE, kopfLesen, kopfSchreiben, kopfBild, kopfWerte, zufallsStart, HELL } from './koepfe.js?v=0.21.1';
+import { EMOTES, emoteVonId, emoteFrei, emoteHinweis, emoteImg, chatHtml, emoteErgaenzen, emotesAbStufe } from './emotes.js?v=0.21.1';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1299,14 +1299,18 @@ function lernenZeigen() {
 
 function lernenZeichnen() {
   const q = kanon($('lernen-suche').value);
-  let liste = LAENDER.filter(l => lernenRegion === 'gebiete' ? l.gebiet : !l.gebiet && (lernenRegion === 'alle' || l.region === lernenRegion));
+  // „Alle“ und die Kontinente zeigen auch Inseln und Gebiete, der eigene Reiter nur diese
+  let liste = LAENDER.filter(l => lernenRegion === 'alle' || (lernenRegion === 'gebiete' ? l.gebiet : l.region === lernenRegion));
   if (lernenArt === 'umrisse') liste = liste.filter(l => l.umriss);
   if (q) liste = liste.filter(l => l.antworten.some(a => a.includes(q)) || (l.stadtAntworten || []).some(a => a.includes(q)) || kanon(stadtVon(l)).includes(q));
-  $('lernen-anzahl').textContent = lernenRegion === 'gebiete' ? (liste.length === 1 ? '1 Gebiet' : `${liste.length} Inseln und Gebiete`) : liste.length === 1 ? '1 Land' : `${liste.length} Länder`;
+  const nLand = liste.filter(l => !l.gebiet).length, nGebiet = liste.length - nLand;
+  const zaehl = (n, ein, mehr) => n === 1 ? `1 ${ein}` : `${n} ${mehr}`;
+  $('lernen-anzahl').textContent = lernenRegion === 'gebiete' ? zaehl(nGebiet, 'Gebiet', 'Inseln und Gebiete')
+    : [nLand || !nGebiet ? zaehl(nLand, 'Land', 'Länder') : '', nGebiet ? zaehl(nGebiet, 'Gebiet', 'Gebiete') : ''].filter(Boolean).join(' und ');
   $('lernen-raster').innerHTML = liste.length ? liste.map(l => `
     <li><button class="lern-karte" data-c="${l.code}">
       <span class="lern-bild">${lernenArt === 'umrisse' ? umrissSvg(l.code) : `<img src="${flaggeUrl(l.code)}" alt="" loading="lazy" decoding="async">`}</span>
-      <span class="lern-name">${esc(l.name)}</span>
+      ${l.gebiet && lernenRegion !== 'gebiete' ? '<span class="lern-marke">Gebiet</span>' : ''}<span class="lern-name">${esc(l.name)}</span>
       ${stadtVon(l) ? `<span class="lern-stadt">${esc(stadtVon(l).replace(/ \(.*\)$/, ''))}</span>` : ''}
     </button></li>`).join('') : '<li class="leer">Nichts gefunden. Probier einen anderen Namen.</li>';
 }
