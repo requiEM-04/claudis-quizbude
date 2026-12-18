@@ -1,31 +1,31 @@
-import { VERSION } from './config.js?v=0.21.2';
+import { VERSION } from './config.js?v=0.21.1';
 import {
   online, nameFehler, registrieren, anmelden, abmelden, sitzungHolen, profilLaden, profilSpeichern,
   bestenliste, spieleSeit, alleProfile, sprintEintragen, sprintBestenliste, rangVon, spielerAnzahl, spieleVon, sb,
   adminAnmelden, istAdminName, konfigLaden, adminEinrichten, einrichtungOffen, abzeichenVon, saisonAbschliessen, winterquestStand,
   freundeListe, freundAnfragen, freundAntworten, freundEntfernen,
-} from './server.js?v=0.21.2';
-import { lobbyStart, lobbyAbo, lobbyStopp } from './lobby.js?v=0.21.2';
-import { Raum, codeNeu, STANDARD, TIPPFEHLER_ABZUG } from './raum.js?v=0.21.2';
-import { LAND, pruefe, flaggeUrl } from './abgleich.js?v=0.21.2';
+} from './server.js?v=0.21.1';
+import { lobbyStart, lobbyAbo, lobbyStopp } from './lobby.js?v=0.21.1';
+import { Raum, codeNeu, STANDARD, TIPPFEHLER_ABZUG } from './raum.js?v=0.21.1';
+import { LAND, pruefe, flaggeUrl } from './abgleich.js?v=0.21.1';
 import {
   KATEGORIEN, KATEGORIE_REIHE, KATEGORIE_GRUPPEN, SPRINT_REIHE, mehrWert, bombeLaden, bombeBenutzt, bombeGrund, bombeZuletzt, bombeSvg, kategorieVon, optionSchluessel, richtigeWahl, umrisseDa, umrisseLaden,
   sprintFrage, pruefeFrage, fragenVorladen, kanon, ARTEN as GEMISCHT_ARTEN, gemischtArten, alleArten, varianteVon, zahlLesen, schaetzWertung, zahlText,
-} from './kategorien.js?v=0.21.2';
-import { LAENDER } from './laender.js?v=0.21.2';
-import { auswahlfeld } from './auswahlfeld.js?v=0.21.2';
-import { HANDY, geraetKat, basisKat, istHandyKat, handyAuswahl } from './geraet.js?v=0.21.2';
-import { KATEGORIE_SYMBOL } from './symbole.js?v=0.21.2';
-import { konfetti } from './konfetti.js?v=0.21.2';
-import { karteBauen, karteLaden, auswerten } from './weltkarte.js?v=0.21.2';
-import { STUFEN, ERFOLGE, erfolgStand, emblem, wertungName, saisonName, saisonKurz, vitrineLesen, SKINS, skinVon, skinVonId, skinStand, skinBedingung } from './abzeichen.js?v=0.21.2';
+} from './kategorien.js?v=0.21.1';
+import { LAENDER } from './laender.js?v=0.21.1';
+import { auswahlfeld } from './auswahlfeld.js?v=0.21.1';
+import { HANDY, geraetKat, basisKat, istHandyKat, handyAuswahl } from './geraet.js?v=0.21.1';
+import { KATEGORIE_SYMBOL } from './symbole.js?v=0.21.1';
+import { konfetti } from './konfetti.js?v=0.21.1';
+import { karteBauen, karteLaden, auswerten } from './weltkarte.js?v=0.21.1';
+import { STUFEN, ERFOLGE, erfolgStand, emblem, wertungName, saisonName, saisonKurz, vitrineLesen, SKINS, skinVon, skinVonId, skinStand, skinBedingung } from './abzeichen.js?v=0.21.1';
 import {
   RAENGE, BILDER, ARTEN, JOKER, SONDER, sonderVon, sonderFrei, WINTERQUEST, questGeschafft, ruhmInfo, stufeVon, stufeInfo, wappen, effektHtml, rahmenDeko, stilVon, istFrei, freiAb, neuFrei,
-  belohnungName, rangVonId, symbol, symbolSvg, SCHWELLEN, flockeSvg, bildVon, BILD_ARTEN } from './ruhm.js?v=0.21.2';
-import { freundeStart, freundeStopp, freundeOrt, istOnline, onlineAbo, einladungAbo, anfrageAbo, einladen, anfrageMelden } from './freunde.js?v=0.21.2';
-import { FIGUREN, FREIE_FIGUREN, KREISE, RINGE, GESTEN, figurSvg, figurAusEmoji, figurVonId, bildFrei, bildFreiAb, bildEintrag, suchtVon } from './figuren.js?v=0.21.2';
-import { KOPF_TEILE, kopfLesen, kopfSchreiben, kopfBild, kopfWerte, zufallsStart, HELL } from './koepfe.js?v=0.21.2';
-import { EMOTES, emoteVonId, emoteFrei, emoteHinweis, emoteImg, chatHtml, emoteErgaenzen, emotesAbStufe } from './emotes.js?v=0.21.2';
+  belohnungName, rangVonId, symbol, symbolSvg, SCHWELLEN, flockeSvg, bildVon, BILD_ARTEN } from './ruhm.js?v=0.21.1';
+import { freundeStart, freundeStopp, freundeOrt, istOnline, onlineAbo, einladungAbo, anfrageAbo, einladen, anfrageMelden } from './freunde.js?v=0.21.1';
+import { FIGUREN, FREIE_FIGUREN, KREISE, RINGE, GESTEN, figurSvg, figurAusEmoji, figurVonId, bildFrei, bildFreiAb, bildEintrag, suchtVon } from './figuren.js?v=0.21.1';
+import { KOPF_TEILE, kopfLesen, kopfSchreiben, kopfBild, kopfWerte, zufallsStart, HELL } from './koepfe.js?v=0.21.1';
+import { EMOTES, emoteVonId, emoteFrei, emoteHinweis, emoteImg, chatHtml, emoteErgaenzen, emotesAbStufe } from './emotes.js?v=0.21.1';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2432,14 +2432,11 @@ function raumZeichnen() {
   // Chat
   const cl = $('chat-liste');
   const unten = cl.scrollHeight - cl.scrollTop - cl.clientHeight < 40;
-  // Eingegebene Antworten der anderen bleiben verdeckt, bis die Frage vorbei ist
   cl.innerHTML = r.chat.map(m => m.system
     ? `<li class="system">${esc(m.text)}</li>`
     : m.daneben
-      ? `<li class="daneben"><span class="daneben-x" aria-label="falsch">✗</span><b>${esc(m.name)}</b> ${r.verdeckt(m) ? '<span class="daneben-text verdeckt">liegt daneben</span>' : `<span class="daneben-text">${esc(m.text)}</span>`}</li>`
-      : r.verdeckt(m)
-        ? `<li class="verdeckt-zeile"><b>${chatAvatar(r, m)} ${esc(m.name)}:</b> <span class="verdeckt">verrät die Lösung, kommt nach der Frage</span></li>`
-        : chatZeile(r, m)).join('');
+      ? `<li class="daneben"><span class="daneben-x" aria-label="falsch">✗</span><b>${esc(m.name)}</b> <span class="daneben-text">${esc(m.text)}</span></li>`
+      : chatZeile(r, m)).join('');
   if (unten) cl.scrollTop = cl.scrollHeight;
 }
 

@@ -96,16 +96,7 @@ async def main():
                 await tippen(Bp, 'Atlantis'); await Bp.wait_for_timeout(300)
                 print('B nach falsch:', await Bp.inner_text('#rueckmeldung'))
                 await tippen(Bp, 'Neger'); await Bp.wait_for_timeout(300)
-                dA = await A.eval_on_selector_all('#chat-liste li.daneben', 'els => els.map(e => e.innerText.replace(/\\s+/g, " "))')
-                dB = await Bp.eval_on_selector_all('#chat-liste li.daneben', 'els => els.map(e => e.innerText.replace(/\\s+/g, " "))')
-                print('Falschantworten rechts bei A (während der Frage):', dA, '| bei B selbst:', dB)
-                if any('Atlantis' in x for x in dA): fehler.append('A sieht die Falschantwort von B schon während der Frage')
-                if not any('Atlantis' in x for x in dB): fehler.append('B sieht die eigene Falschantwort nicht')
-                # Lösung aus Versehen in den Chat: für die anderen verdeckt
-                await Bp.fill('#chat-eingabe', f'ist das {NAME[c]}?'); await Bp.press('#chat-eingabe', 'Enter'); await A.wait_for_timeout(400)
-                cA = (await A.eval_on_selector_all('#chat-liste li', 'els => els.map(e => e.innerText.replace(/\\s+/g, " "))'))[-1]
-                print('Chat mit Lösung bei A (während der Frage):', cA)
-                if NAME[c] in cA: fehler.append('Lösung im Chat für A sichtbar')
+                print('Falschantworten rechts bei A:', await A.eval_on_selector_all('#chat-liste li.daneben', 'els => els.map(e => e.innerText.replace(/\\s+/g, " "))'))
                 await A.screenshot(path='/tmp/t_frage.png')
                 await tippen(Bp, NAME[c].lower())
             elif i == 1:
@@ -118,11 +109,6 @@ async def main():
             if i == 0:
                 await A.screenshot(path='/tmp/t_aufloesung.png')
                 print('Auflösung:', await A.inner_text('#aufgeloest'), '/', await A.inner_text('#rueckmeldung'))
-                dA = await A.eval_on_selector_all('#chat-liste li.daneben', 'els => els.map(e => e.innerText.replace(/\\s+/g, " "))')
-                cA = await A.eval_on_selector_all('#chat-liste li', 'els => els.map(e => e.innerText.replace(/\\s+/g, " "))')
-                print('Nach der Frage bei A:', dA, '| Chat:', [x for x in cA if 'ist das' in x])
-                if not any('Atlantis' in x for x in dA): fehler.append('Falschantwort nach der Frage nicht aufgedeckt')
-                if not any(NAME[c] in x for x in cA): fehler.append('Chat-Nachricht nach der Frage nicht aufgedeckt')
         await warte_phase(A, 'p-ende', 10000)
         await warte_phase(Bp, 'p-ende', 10000)
         await A.wait_for_timeout(1800)  # Punkte zählen hoch

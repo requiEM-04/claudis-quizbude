@@ -1,5 +1,5 @@
-import { CONFIG } from './config.js?v=0.21.2';
-import { textPruefen } from './filter.js?v=0.21.2';
+import { CONFIG } from './config.js?v=0.21.1';
+import { textPruefen } from './filter.js?v=0.21.1';
 
 // ?sitzung=2 in der Adresse = zweites Konto im selben Browser (zum Testen mit zwei Tabs)
 const sitzung = new URLSearchParams(location.search).get('sitzung');
