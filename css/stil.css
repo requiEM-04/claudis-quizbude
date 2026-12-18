@@ -830,6 +830,8 @@ img[src$="/np.svg"] { border-radius: 0 !important; }
 .chat-liste li.daneben b { color: var(--text-3); font-weight: 600; flex: none; }
 .daneben-x { color: var(--rose); font-weight: 800; font-size: .8rem; flex: none; }
 .daneben-text { color: var(--rose); text-decoration: line-through; text-decoration-color: rgba(207,142,142,.45); min-width: 0; overflow-wrap: anywhere; }
+/* Antworten der anderen, solange die Frage läuft */
+.chat-liste .verdeckt { color: var(--text-3); font-style: italic; text-decoration: none; }
 .chat-form { display: flex; gap: 6px; align-items: center; background: var(--tief); border: 1px solid var(--linie); border-radius: 999px; padding: 4px; }
 .chat-form input { border: 0; background: transparent; padding: .5em .8em; }
 .chat-form input:focus { box-shadow: none; }

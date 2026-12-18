@@ -1,11 +1,11 @@
-import { sb, spielEintragen, spielLoggen } from './server.js?v=0.21.1';
-import { stilVon, bildVon } from './ruhm.js?v=0.21.1';
-import { letzteTippfehler } from './abgleich.js?v=0.21.1';
-import { auswerten } from './weltkarte.js?v=0.21.1';
+import { sb, spielEintragen, spielLoggen } from './server.js?v=0.21.2';
+import { stilVon, bildVon } from './ruhm.js?v=0.21.2';
+import { letzteTippfehler } from './abgleich.js?v=0.21.2';
+import { auswerten } from './weltkarte.js?v=0.21.2';
 export const TIPPFEHLER_ABZUG = 10; // Punkte Abzug je Tippfehler bei einer richtigen Antwort
-import { fragenBauen, pruefeFrage, richtigeWahl, fragenVorladen, KATEGORIEN, kategorieVon, zahlLesen, schaetzWertung, bombeBenutzt, bombeZuletzt } from './kategorien.js?v=0.21.1';
-import { lobbyMelden, lobbyAbmelden } from './lobby.js?v=0.21.1';
-import { chatErlaubt, textPruefen } from './filter.js?v=0.21.1';
+import { fragenBauen, pruefeFrage, richtigeWahl, fragenVorladen, KATEGORIEN, kategorieVon, zahlLesen, schaetzWertung, bombeBenutzt, bombeZuletzt } from './kategorien.js?v=0.21.2';
+import { lobbyMelden, lobbyAbmelden } from './lobby.js?v=0.21.2';
+import { chatErlaubt, textPruefen } from './filter.js?v=0.21.2';
 
 export const STANDARD = { kategorie: 'flaggen', runden: 10, zeit: 15, auswahl: 'alle', modus: 'tippen', chat: 'eingeschraenkt', sichtbar: 'offen', ziel: 'beides', variante: null, arten: null, leiter: null };
 const COUNTDOWN = 3000;
@@ -190,13 +190,29 @@ export class Raum {
     });
   }
 
-  // Falschantwort für die Spalte rechts: Name plus das, was getippt oder angeklickt wurde
+  // Falschantwort für die Spalte rechts: Name plus das, was getippt oder angeklickt wurde.
+  // Was drinsteht, sehen die anderen erst nach der Frage (i = zu welcher Frage es gehört).
   danebenZeile(id, text) {
     const t = String(text || '').trim().slice(0, 40);
     if (!t || !chatErlaubt(t, this.einst.chat || 'eingeschraenkt')) return;
     const wer = this.bekannt.get(id);
-    this.chat.push({ daneben: true, id, name: wer?.name || 'Jemand', avatar: wer?.avatar, text: t });
+    this.chat.push({ daneben: true, id, name: wer?.name || 'Jemand', avatar: wer?.avatar, text: t, i: this.idx });
     if (this.chat.length > 80) this.chat.shift();
+  }
+
+  // Verrät eine Chat-Nachricht die Lösung der laufenden Frage? Geprüft wird die ganze Nachricht und jedes Stück aus bis zu vier Wörtern.
+  verraetLoesung(text) {
+    const f = this.frage;
+    if (this.phase !== 'frage' || !f || ['bombe', 'schaetzen', 'mehr', 'groesser'].includes(f.k)) return false;
+    const woerter = String(text).split(/[\s,.;:!?()"„“]+/).filter(Boolean).slice(0, 30);
+    const stuecke = new Set([String(text).trim()]);
+    for (let a = 0; a < woerter.length; a++) for (let n = 1; n <= 4 && a + n <= woerter.length; n++) stuecke.add(woerter.slice(a, a + n).join(' '));
+    try { return [...stuecke].some(s => s && pruefeFrage(f, s) !== 'falsch'); } catch { return false; }
+  }
+
+  // Muss diese Zeile gerade verdeckt bleiben? Nur für die anderen und nur, solange die Frage läuft
+  verdeckt(m) {
+    return this.phase === 'frage' && m.i === this.idx && m.id !== this.ich.id && (m.daneben || m.verrat);
   }
 
   systemZeile(text) {
@@ -324,7 +340,7 @@ export class Raum {
         break;
       case 'chat':
         if (!chatErlaubt(String(p.text), this.einst.chat || 'eingeschraenkt')) break; // auch fremde Clients können nichts durchschmuggeln
-        this.chat.push({ id: p.von, name, avatar: this.bekannt.get(p.von)?.avatar, text: String(p.text).slice(0, 200) });
+        this.chat.push({ id: p.von, name, avatar: this.bekannt.get(p.von)?.avatar, text: String(p.text).slice(0, 200), ...(this.verraetLoesung(p.text) && { verrat: true, i: this.idx }) });
         if (this.chat.length > 80) this.chat.shift();
         break;
       default:
