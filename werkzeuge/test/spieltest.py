@@ -98,7 +98,10 @@ async def main():
                 await tippen(Bp, 'Neger'); await Bp.wait_for_timeout(300)
                 print('Falschantworten rechts bei A:', await A.eval_on_selector_all('#chat-liste li.daneben', 'els => els.map(e => e.innerText.replace(/\\s+/g, " "))'))
                 await A.screenshot(path='/tmp/t_frage.png')
-                await tippen(Bp, NAME[c].lower())
+                await tippen(Bp, NAME[c].lower()); await Bp.wait_for_timeout(300)
+                feld = await Bp.evaluate("(() => { const e = document.getElementById('rate-eingabe'); return [e.value, e.placeholder]; })()")
+                print('Eingabe bei B nach richtig:', feld)
+                if feld[0]: fehler.append('Richtige Antwort bleibt im Eingabefeld stehen')
             elif i == 1:
                 print('Frage 2 läuft ab (keiner antwortet)')
             elif i == 2:
